@@ -18,6 +18,16 @@ Datenbank anlegen:
 php bin/console doctrine:database:create
 ```
 
+## Lokal starten
+
+Symfony-CLI ist hier nicht installiert, daher PHP's eingebauter Webserver:
+```
+php -S localhost:8000 -t public
+```
+Danach im Browser z. B. `http://localhost:8000/products` aufrufen.
+
+**Wichtig bei Attribut-Routing:** Ein `#[Route(...)]` auf der **Klasse** registriert für sich allein noch keine erreichbare Route — es dient nur als Präfix/Default für Routen auf einzelnen **Methoden**. Ohne zusätzliches `#[Route(...)]` direkt über der Controller-Methode bleibt die Seite ein 404, selbst wenn der Server läuft. Mit `php bin/console debug:router` prüfen, ob eine Route tatsächlich registriert wurde.
+
 ## Entities & Migrations
 
 Neue Entity per Wizard erzeugen:

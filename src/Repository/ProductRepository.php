@@ -3,17 +3,41 @@
 namespace App\Repository;
 
 use App\Entity\Category;
+use App\Entity\Product;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Category>
+ * @extends ServiceEntityRepository<Product>
  */
 class ProductRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Category::class);
+        parent::__construct($registry, Product::class);
     }
+        private function createActiveQueryBuilder (): QueryBuilder{
+            return $this->createQueryBuilder('p')
+                ->where('p.stock > 0')
+                ->orderBy('p.id', 'ASC');
+        }
+        public function findActiveByCategory(int $categoryId): array
+        {
+            return $this->createActiveQueryBuilder()
+                ->andWhere('p.category = :id')
+                ->setParameter('id', $categoryId)
+                ->getQuery()
+                ->getResult()
+            ;
+        }
+
+        public function findActive(): array
+        {
+            return $this->createActiveQueryBuilder()
+                ->getQuery()
+                ->getResult()
+            ;
+        }
 
 }

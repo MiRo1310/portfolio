@@ -1,0 +1,17 @@
+{% set categories = categories ?? [] %}
+
+<a href="{{ path('product_list') }}">Alles</a>
+{% for category in categories %}
+    <a href="{{ path('product_list', {category: category.id}) }}">{{ category.name }}</a>
+{% endfor %}
+
+<ul>
+    {% for product in products  %}
+    <li>
+        <p>{{ product.name }}
+            <span>{{ product.price }}</span>
+            <span>{{ product.stock }}</span>
+        </p>
+    </li>
+    {% endfor %}
+</ul>

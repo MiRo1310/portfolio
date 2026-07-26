@@ -24,18 +24,20 @@ Details/Hintergrund siehe [[KONZEPT.md]]. Reihenfolge ist als Empfehlung gedacht
 ## Phase 1 — Domänen-Fundament
 
 - [x] `ValueObject\Money` bauen (immutable, intern in Cent rechnen, `add()`, `equals()`, `__toString()`)
-- [ ] `Entity\Category` (selbstreferenzierend: `parent`, `children`), Doctrine-Mapping
-- [ ] `Entity\Product` (Name, Slug, Preis als `Money` via Doctrine-Embeddable oder Custom Type, Lagerbestand, Kategorie-Zuordnung)
-- [ ] `TimestampableTrait` (createdAt/updatedAt) und in Entities einsetzen
-- [ ] Migrations generieren & anwenden (`bin/console make:migration`, `doctrine:migrations:migrate`)
-- [ ] Fixtures/Testdaten für Produkte & Kategorien (`doctrine/doctrine-fixtures-bundle`)
+- [x] `Entity\Category` (selbstreferenzierend: `parent`, `children`), Doctrine-Mapping
+- [x] `Entity\Product` (Name, Slug, Preis als `Money` via Doctrine-Embeddable oder Custom Type, Lagerbestand, Kategorie-Zuordnung)
+  - ~~Kategorie-Zuordnung zunächst als `ManyToOne` (ein Produkt → eine Kategorie)~~ — nachträglich (während Phase 2) auf `ManyToMany` umgebaut (ein Produkt → mehrere Kategorien), da realistischer für einen Shop; siehe Punkt in Phase 2
+- [x] `TimestampableTrait` (createdAt/updatedAt) und in Entities einsetzen
+- [x] Migrations generieren & anwenden (`bin/console make:migration`, `doctrine:migrations:migrate`)
+- [x] Fixtures/Testdaten für Produkte & Kategorien (`doctrine/doctrine-fixtures-bundle`)
 
-**Lernfokus:** Value Objects, Doctrine-Relationen (Self-Referencing, ManyToOne), Traits.
+**Lernfokus:** Value Objects, Doctrine-Relationen (Self-Referencing, ManyToOne → später ManyToMany), Traits.
 
 ## Phase 2 — Katalog-Frontend
 
-- [ ] `Repository\ProductRepository` mit eigenen Query-Methoden (z. B. `findActiveByCategory`)
-- [ ] Controller + Twig-Template: Produktliste mit Kategorie-Filter
+- [x] `Repository\ProductRepository` mit eigenen Query-Methoden (z. B. `findActiveByCategory`, `findActive`)
+- [ ] Product/Category-Beziehung von `ManyToOne` auf `ManyToMany` umbauen (Entity-Mapping, Migration, Fixtures, Repository-Query, Controller/Template anpassen)
+- [x] Controller + Twig-Template: Produktliste mit Kategorie-Filter
 - [ ] Kategoriebaum rekursiv rendern (Twig-Include oder rekursive PHP-Methode)
 - [ ] Produkt-Detailseite
 - [ ] Einfache Sortierung/Pagination (Symfony Paginator o. ä.)
