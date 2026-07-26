@@ -25,7 +25,8 @@ class ProductRepository extends ServiceEntityRepository
         public function findActiveByCategory(int $categoryId): array
         {
             return $this->createActiveQueryBuilder()
-                ->andWhere('p.category = :id')
+                ->innerJoin('p.categories', 'c')
+                ->andWhere('c.id = :id')
                 ->setParameter('id', $categoryId)
                 ->getQuery()
                 ->getResult()

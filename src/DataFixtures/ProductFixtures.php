@@ -20,8 +20,8 @@ class ProductFixtures extends Fixture implements DependentFixtureInterface
     {
 
         $productsData = [
-            ['name' => 'USB-C Ladekabel 2m', 'price' => 1050],
-            ['name' => 'Bluetooth Kopfhörer', 'price' => 4999, 'category'=> CategoryFixtures::Electronic],
+            ['name' => 'USB-C Ladekabel 2m', 'price' => 1050, 'stock' => 1, 'categories'=> [CategoryFixtures::Electronic]],
+            ['name' => 'Bluetooth Kopfhörer', 'price' => 4999, 'categories'=> [CategoryFixtures::Electronic, CategoryFixtures::Headphones], 'stock' => 10],
         ];
 
         $slugger = new AsciiSlugger();
@@ -32,10 +32,15 @@ class ProductFixtures extends Fixture implements DependentFixtureInterface
                 (string)$slugger->slug($data['name'])->lower(),
                 new Money($data['price'], 'EUR')
             );
-            if(($data['category'] ?? null) !== null ) {
-                $category = $this->getReference($data['category'], Category::class);
+            if(($data['stock'] ?? null) !== null ) {
+                $product->setStock($data['stock']);
+            }
+            if(($data['categories'] ?? null) !== null ) {
+                foreach ($data['categories'] as $c) {
+                $category = $this->getReference($c, Category::class);
 
-                $product->setCategory($category);
+                $product->addCategory($category);
+                }
             }
             $manager->persist($product);
         }

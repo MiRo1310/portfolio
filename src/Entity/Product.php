@@ -3,6 +3,8 @@
 namespace App\Entity;
 use App\Entity\ValueObject\Money;
 use App\Repository\ProductRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\HasLifecycleCallbacks]
@@ -28,13 +30,14 @@ class Product
     #[ORM\Column(type: 'integer')]
     private int $stock = 0;
 
-    #[ORM\ManyToOne(targetEntity: Category::class)]
-    private ?Category $category = null;
+    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'products')]
+    private Collection $categories;
 
     public function __construct(string $name, string $slug, Money $price){
         $this->name = $name;
         $this->slug = $slug;
         $this->price = $price;
+        $this->categories = new ArrayCollection();
     }
 
     public function getCreatedAt(): ?\DateTimeImmutable
@@ -53,19 +56,26 @@ class Product
     }
 
     /**
-     * @return Category|null
+     * @return Collection
      */
-    public function getCategory(): ?Category
+    public function getCategories(): Collection
     {
-        return $this->category;
+        return $this->categories;
     }
 
     /**
-     * @param Category|null $category
+     * @param Category $category
      */
-    public function setCategory(?Category $category): void
+    public function addCategory(Category $category): void
     {
-        $this->category = $category;
+        if(!$this->categories->contains($category)){
+            $this->categories->add($category);
+        }
+    }
+
+    public function removeCategory(Category $category): void
+    {
+            $this->categories->removeElement($category);
     }
 
     /**
