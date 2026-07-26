@@ -45,6 +45,28 @@ Mapping gegen die DB validieren (rein lesend, ändert nichts):
 php bin/console doctrine:schema:validate
 ```
 
+## Fixtures / Testdaten
+
+Bundle (bereits installiert): `doctrine/doctrine-fixtures-bundle`, erzeugt `src/DataFixtures/ProductFixtures.php`.
+
+Für generische Testdaten (Preis, Lagerbestand, Text) zusätzlich `fakerphp/faker` (dev-only):
+```
+composer require --dev fakerphp/faker
+```
+```php
+$faker = \Faker\Factory::create('de_DE');
+```
+
+Fixtures laden (**Achtung:** fragt standardmäßig, ob die DB vorher komplett geleert werden soll):
+```
+php bin/console doctrine:fixtures:load
+```
+
+Daten ergänzen statt DB zu leeren:
+```
+php bin/console doctrine:fixtures:load --append
+```
+
 ## Tests
 
 Alle Tests ausführen:
