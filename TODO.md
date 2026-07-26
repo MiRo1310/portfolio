@@ -23,7 +23,7 @@ Details/Hintergrund siehe [[KONZEPT.md]]. Reihenfolge ist als Empfehlung gedacht
 
 ## Phase 1 — Domänen-Fundament
 
-- [ ] `ValueObject\Money` bauen (immutable, intern in Cent rechnen, `add()`, `equals()`, `__toString()`)
+- [x] `ValueObject\Money` bauen (immutable, intern in Cent rechnen, `add()`, `equals()`, `__toString()`)
 - [ ] `Entity\Category` (selbstreferenzierend: `parent`, `children`), Doctrine-Mapping
 - [ ] `Entity\Product` (Name, Slug, Preis als `Money` via Doctrine-Embeddable oder Custom Type, Lagerbestand, Kategorie-Zuordnung)
 - [ ] `TimestampableTrait` (createdAt/updatedAt) und in Entities einsetzen
