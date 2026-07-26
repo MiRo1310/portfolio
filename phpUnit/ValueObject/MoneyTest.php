@@ -2,7 +2,7 @@
 
 namespace App\Tests\ValueObject;
 
-use App\ValueObject\Money;
+use App\Entity\ValueObject\Money;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 

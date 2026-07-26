@@ -4,9 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="78fd76fc-7a67-4a95-9c9f-734eb7ea180e" name="Changes" comment="FEAT: Phase 0 - Init Project">
-      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/portfolio.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/portfolio.iml" afterDir="false" />
+    <list default="true" id="78fd76fc-7a67-4a95-9c9f-734eb7ea180e" name="Changes" comment="FEAT: Add Money">
+      <change afterPath="$PROJECT_DIR$/src/Entity/Product.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Entity/Timestampable.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Repository/ProductRepository.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Entity/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Repository/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ValueObject/Money.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/ValueObject/Money.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,6 +35,65 @@
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.0147751543219964E-194" />
+      <entry key="S2" value="4.166906272664921E-49" />
+      <entry key="S5" value="4.445556281690735E-20" />
+      <entry key="S10" value="2.1120424888122624E-10" />
+      <entry key="S30" value="7.275252058154289E-4" />
+      <entry key="S60" value="0.047245903587926866" />
+      <entry key="M2" value="0.5958749098542829" />
+      <entry key="M5" value="4.687807741596922" />
+      <entry key="M10" value="12.522557818739362" />
+      <entry key="M15" value="20.112657101090367" />
+      <entry key="M30" value="44.09226769801305" />
+      <entry key="H1" value="85.83261366515487" />
+      <entry key="H2" value="132.05560453655906" />
+      <entry key="H4" value="167.94234402870183" />
+      <entry key="D1" value="207.70509774083573" />
+      <entry key="W1" value="215.6416081732704" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000002288356" />
+      <entry key="S30" value="1.000756183911464" />
+      <entry key="S60" value="1.0459873095338634" />
+      <entry key="M2" value="1.4728034171319675" />
+      <entry key="M5" value="3.8220196083689224" />
+      <entry key="M10" value="7.712470698324255" />
+      <entry key="M15" value="10.851476978785115" />
+      <entry key="M30" value="18.39655830129709" />
+      <entry key="H1" value="29.497341774688824" />
+      <entry key="H2" value="41.15682214080294" />
+      <entry key="H4" value="50.02704460991307" />
+      <entry key="D1" value="59.7423842588311" />
+      <entry key="W1" value="61.67034728825339" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.001352645964952075" />
+      <entry key="MS500" value="0.26683133450999" />
+      <entry key="S2" value="0.718719134183908" />
+      <entry key="S5" value="0.8762412270452259" />
+      <entry key="S10" value="0.9360775757569156" />
+      <entry key="S30" value="0.9796774518018628" />
+      <entry key="S60" value="1.0810346012569858" />
+      <entry key="M2" value="2.0548633190389185" />
+      <entry key="M5" value="8.484952195502869" />
+      <entry key="M10" value="20.204988183050478" />
+      <entry key="M15" value="30.93194206103109" />
+      <entry key="M30" value="62.453101823015345" />
+      <entry key="H1" value="115.29574026553617" />
+      <entry key="H2" value="173.18657293777932" />
+      <entry key="H4" value="217.95312634245514" />
+      <entry key="D1" value="267.444162223174" />
+      <entry key="W1" value="277.3114639239362" />
+    </decayedShown>
   </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="$PROJECT_DIR$/../../../../../php/php.exe">
     <include_path>
@@ -188,6 +252,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "php.override.implement.member.chooser.php.doc": "NONE",
     "settings.editor.selected.configurable": "preferences.pluginManager"
   }
 }]]></component>
@@ -206,7 +271,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784965319680</updated>
-      <workItem from="1784965320834" duration="654000" />
+      <workItem from="1784965320834" duration="11378000" />
     </task>
     <task id="LOCAL-00001" summary="FEAT: Phase 0 - Init Project">
       <option name="closed" value="true" />
@@ -232,7 +297,39 @@
       <option name="project" value="LOCAL" />
       <updated>1784965350247</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="FEAT: Phase 0 - Init Project">
+      <option name="closed" value="true" />
+      <created>1784967763763</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1784967763763</updated>
+    </task>
+    <task id="LOCAL-00005" summary="FEAT: Phase 0 - Init Project">
+      <option name="closed" value="true" />
+      <created>1784967811786</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1784967811786</updated>
+    </task>
+    <task id="LOCAL-00006" summary="FEAT: Phase 0 - Init Project">
+      <option name="closed" value="true" />
+      <created>1784967862523</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1784967862523</updated>
+    </task>
+    <task id="LOCAL-00007" summary="FEAT: Add Money">
+      <option name="closed" value="true" />
+      <created>1785048526451</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1785048526451</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -240,6 +337,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="FEAT: Phase 0 - Init Project" />
-    <option name="LAST_COMMIT_MESSAGE" value="FEAT: Phase 0 - Init Project" />
+    <MESSAGE value="FEAT: Add Money" />
+    <option name="LAST_COMMIT_MESSAGE" value="FEAT: Add Money" />
   </component>
 </project>

@@ -1,13 +1,18 @@
 <?php
 
-namespace App\ValueObject;
+namespace App\Entity\ValueObject;
 
+use Doctrine\ORM\Mapping as ORM;
 use InvalidArgumentException;
 
+#[ORM\Embeddable]
 readonly class  Money
 {
-     public function __construct(private int $amount, private string $currency){
-
+     public function __construct(
+         #[ORM\Column(type: 'integer')]
+         private int $amount,
+         #[ORM\Column(length: 3)]
+         private string $currency){
      }
 
      public function getAmount(): int
