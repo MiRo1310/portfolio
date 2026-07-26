@@ -1,0 +1,6 @@
+{% for category in categories %}
+    <a href="{{ path('product_list', {category: category.id}) }}">{{ category.name }}</a>
+{% if category.children|length %}
+    {%  include 'product/category.html.twig' with {'categories' : category.children } %}
+        {% endif %}
+{% endfor %}

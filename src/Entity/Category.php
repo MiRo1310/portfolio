@@ -27,7 +27,7 @@ class Category
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'children')]
     private ?Category $parent = null;
 
-    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent')]
+    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent', fetch: 'EAGER')]
     private Collection $children;
 
     #[ORM\ManyToMany(targetEntity: Product::class, mappedBy: 'categories')]

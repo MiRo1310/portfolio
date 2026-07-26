@@ -36,7 +36,7 @@ Details/Hintergrund siehe [[KONZEPT.md]]. Reihenfolge ist als Empfehlung gedacht
 ## Phase 2 — Katalog-Frontend
 
 - [x] `Repository\ProductRepository` mit eigenen Query-Methoden (z. B. `findActiveByCategory`, `findActive`)
-- [ ] Product/Category-Beziehung von `ManyToOne` auf `ManyToMany` umbauen (Entity-Mapping, Migration, Fixtures, Repository-Query, Controller/Template anpassen)
+- [x] Product/Category-Beziehung von `ManyToOne` auf `ManyToMany` umbauen (Entity-Mapping, Migration, Fixtures, Repository-Query, Controller/Template anpassen)
 - [x] Controller + Twig-Template: Produktliste mit Kategorie-Filter
 - [ ] Kategoriebaum rekursiv rendern (Twig-Include oder rekursive PHP-Methode)
 - [ ] Produkt-Detailseite
