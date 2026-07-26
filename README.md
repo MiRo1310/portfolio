@@ -77,6 +77,40 @@ Daten ergänzen statt DB zu leeren:
 php bin/console doctrine:fixtures:load --append
 ```
 
+**Bekannte Einschränkung bei diesem Schema:** Sowohl der Standard-Purge (`DELETE`) als auch `--purge-with-truncate` scheitern bei uns an Fremdschlüssel-Constraints — `Category` ist selbstreferenzierend (`parent_id`) und `product_category` (die ManyToMany-Join-Tabelle) referenziert zusätzlich `product`/`category`. MySQL lässt weder ein einfaches `DELETE` in sinnvoller Reihenfolge noch `TRUNCATE` einer referenzierten Tabelle zu. Zuverlässiger Ersatz — DB komplett neu aufbauen, dann ohne Purge befüllen:
+```
+composer db-reset
+```
+(entspricht: `doctrine:database:drop --force` → `doctrine:database:create` → `doctrine:migrations:migrate` → `doctrine:fixtures:load --append`, siehe `composer.json`)
+
+## Frontend / Assets (Webpack Encore, Sass, Tailwind)
+
+Bundle: `symfony/webpack-encore-bundle` (Node.js-basiert, bewusst statt AssetMapper gewählt — u. a. wegen späterer Vue-Komponenten, die mit AssetMapper/Importmaps nicht gut funktionieren). Einstiegspunkte: `assets/app.js` (JS), `assets/styles/app.scss` (Sass + `@import "tailwindcss";`), Konfiguration in `webpack.config.js` (`.enableSassLoader()`, `.enablePostCssLoader()`), Tailwind-PostCSS-Plugin in `postcss.config.js`.
+
+Abhängigkeiten installieren:
+```
+npm install
+```
+
+Für die Entwicklung bauen (einmalig):
+```
+npm run dev
+```
+
+Bei Änderungen automatisch neu bauen:
+```
+npm run watch
+```
+
+Für Produktion bauen (minifiziert, gehashte Dateinamen):
+```
+npm run build
+```
+
+**Wichtig:** Damit kompiliertes CSS/JS überhaupt geladen wird, muss ein Template `base.html.twig` erweitern (`{% extends 'base.html.twig' %}`) — nur dort stehen `encore_entry_link_tags('app')`/`encore_entry_script_tags('app')`. Ein eigenständiges Template ohne `extends` bekommt keine Stylesheets/Scripts, Tailwind-Klassen darin bleiben unsichtbar ohne Fehlermeldung.
+
+**Stimulus-Controller:** `symfony/stimulus-bundle`s eigener Loader (`@symfony/stimulus-bundle`) ist für AssetMapper gebaut (löst `controllers.json` über einen Composer/vendor-Pfad auf) und von Webpack aus nicht auflösbar. `assets/stimulus_bootstrap.js` startet Stimulus stattdessen direkt über `@hotwired/stimulus` und registriert Controller manuell (`app.register('hello', HelloController)`) — bei neuen Controllern dort ergänzen.
+
 ## Tests
 
 Alle Tests ausführen:

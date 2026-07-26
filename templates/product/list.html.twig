@@ -1,9 +1,6 @@
-{% set categories = categories ?? [] %}
+{% include 'product/categories.html.twig'  %}
 
-<a href="{{ path('product_list') }}">Alles</a>
-{%  include 'product/category.html.twig' with {'categories' :  categories|filter(c => c.parent == null)} %}
-
-<ul>
+<ul class="mt-1 bg-red-200">
     {% for product in products  %}
     <li>
         <p>{{ product.name }}
