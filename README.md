@@ -86,29 +86,33 @@ composer db-reset
 
 ## Frontend / Assets (Webpack Encore, Sass, Tailwind)
 
-Bundle: `symfony/webpack-encore-bundle` (Node.js-basiert, bewusst statt AssetMapper gewählt — u. a. wegen späterer Vue-Komponenten, die mit AssetMapper/Importmaps nicht gut funktionieren). Einstiegspunkte: `assets/app.js` (JS), `assets/styles/index.scss` (Sass + `@import "tailwindcss";`), Konfiguration in `webpack.config.js` (`.enableSassLoader()`, `.enablePostCssLoader()`), Tailwind-PostCSS-Plugin in `postcss.config.js`.
+Bundle: `symfony/webpack-encore-bundle` (Node.js-basiert, bewusst statt AssetMapper gewählt — u. a. wegen späterer Vue-Komponenten, die mit AssetMapper/Importmaps nicht gut funktionieren). Einstiegspunkt: `assets/app.js`, das zwei Stylesheets importiert:
+- `assets/styles/tailwind.css` — reines CSS (kein Sass!), enthält nur `@import "tailwindcss";` + `@source not "../../public";`. Bewusst *nicht* über Sass geführt, siehe Stolperfalle unten.
+- `assets/styles/index.scss` — eigene Komponenten-Styles (`button.scss`, `layout.scss`), nutzt `@reference "./tailwind.css";` um innerhalb von `@apply`-Regeln auf Tailwinds Utilities zugreifen zu können.
+
+Konfiguration in `webpack.config.js` (`.enableSassLoader()`, `.enablePostCssLoader()`), Tailwind-PostCSS-Plugin in `postcss.config.js`.
 
 Abhängigkeiten installieren:
 ```
 npm install
 ```
 
-Für die Entwicklung bauen (einmalig):
+**Dev-Server mit Live-Reload (empfohlen für aktive Frontend-Arbeit):**
 ```
-npm run dev
+npm run dev-server
+```
+Läuft unter `http://localhost:8080`. Symfony erkennt automatisch, dass der Dev-Server aktiv ist, und lädt Assets von dort statt aus `public/build/` — **zusätzlich** weiterhin `php -S localhost:8000 -t public` in einem zweiten Terminal laufen lassen und die Seite über Port 8000 aufrufen, nicht über 8080.
+
+Alternativen ohne Live-Reload:
+```
+npm run watch   # baut bei jeder Änderung automatisch neu, kein Browser-Auto-Reload
+npm run dev     # einmaliger Dev-Build
+npm run build   # Produktions-Build (minifiziert, gehashte Dateinamen)
 ```
 
-Bei Änderungen automatisch neu bauen:
-```
-npm run watch
-```
+**Tailwind-Klassen im Template geändert/neu gesetzt → neu bauen nötig.** Tailwind v4 scannt beim Build automatisch die Projektdateien (auch `.twig`) nach tatsächlich verwendeten Klassennamen und erzeugt nur dafür die passende CSS-Regel — das passiert beim Build-Schritt, nicht automatisch beim Speichern der Twig-Datei. Ohne Rebuild bleibt die Seite optisch auf dem alten Stand (kein Fehler, nur "noch nicht kompiliert"). Für aktive Arbeit an Templates deshalb `npm run dev-server` bzw. `npm run watch` im Hintergrund laufen lassen, statt manuell nach jeder Änderung `npm run dev` aufzurufen.
 
-Für Produktion bauen (minifiziert, gehashte Dateinamen):
-```
-npm run build
-```
-
-**Tailwind-Klassen im Template geändert/neu gesetzt → neu bauen nötig.** Tailwind v4 scannt beim Build automatisch die Projektdateien (auch `.twig`) nach tatsächlich verwendeten Klassennamen und erzeugt nur dafür die passende CSS-Regel — das passiert beim Build-Schritt, nicht automatisch beim Speichern der Twig-Datei. Ohne Rebuild bleibt die Seite optisch auf dem alten Stand (kein Fehler, nur "noch nicht kompiliert"). Für aktive Arbeit an Templates deshalb `npm run watch` im Hintergrund laufen lassen, statt manuell nach jeder Änderung `npm run dev` aufzurufen.
+**Stolperfalle: Endlos-Rebuild-Loop.** `webpack-dev-server` fehlte ursprünglich in `package.json` (`npm install webpack-dev-server --save-dev` nötig). Zusätzlich scannt Tailwinds automatische Source-Erkennung standardmäßig auch `public/` (wegen `public/index.php`) — da Encore bei jedem Build `manifest.json`/`entrypoints.json` nach `public/build/` schreibt, hat das den Watcher immer wieder neu ausgelöst → sofortiger erneuter Build → Endlosschleife, mehrere Rebuilds pro Sekunde, Browser lädt pausenlos neu. Fix ist die `@source not "../../public";`-Zeile in `tailwind.css`.
 
 **Wichtig:** Damit kompiliertes CSS/JS überhaupt geladen wird, muss ein Template `base.html.twig` erweitern (`{% extends 'base.html.twig' %}`) — nur dort stehen `encore_entry_link_tags('app')`/`encore_entry_script_tags('app')`. Ein eigenständiges Template ohne `extends` bekommt keine Stylesheets/Scripts, Tailwind-Klassen darin bleiben unsichtbar ohne Fehlermeldung.
 
