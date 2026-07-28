@@ -1,12 +1,24 @@
-{% include 'product/categories.html.twig'  %}
+{% extends 'base.html.twig' %}
 
-<ul class="mt-1 bg-red-200">
-    {% for product in products  %}
-    <li>
-        <p>{{ product.name }}
-            <span>{{ product.price }}</span>
-            <span>{{ product.stock }}</span>
-        </p>
-    </li>
-    {% endfor %}
-</ul>
+{% block body %}
+    {% include 'product/categories.html.twig' %}
+    <div class="grid grid-cols-8">
+        <div class="col-span-2">
+            Filter
+        </div>
+        <ul class="col-span-4 flex flex-col gap-2">
+            {% for product in products %}
+            <li>
+                <a href="{{ path('product_details_show', {'slug': product.slug}) }}">
+                    <div class="h-40 w-full border border-black rounded-md">
+                        <p>{{ product.name }}
+                            <span>{{ product.price }}</span>
+                            <span>{{ product.stock }}</span>
+                        </p>
+                    </div>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

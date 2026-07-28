@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/products', name: 'product')]
+#[Route('/products', name: 'product', priority: 100)]
 class ProductController extends AbstractController
 {
     public function __construct(private EntityManagerInterface $manager, private ProductRepository $productRepository){

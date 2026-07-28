@@ -2,6 +2,7 @@
 
 Details zu Ziel und Architektur siehe [KONZEPT.md](KONZEPT.md), Aufgaben-Fortschritt siehe [TODO.md](TODO.md).
 
+https://claude.ai/code/artifact/088bb3fd-438d-4cd9-9432-69c6112abc39
 ## Setup
 
 ```
@@ -106,6 +107,8 @@ Für Produktion bauen (minifiziert, gehashte Dateinamen):
 ```
 npm run build
 ```
+
+**Tailwind-Klassen im Template geändert/neu gesetzt → neu bauen nötig.** Tailwind v4 scannt beim Build automatisch die Projektdateien (auch `.twig`) nach tatsächlich verwendeten Klassennamen und erzeugt nur dafür die passende CSS-Regel — das passiert beim Build-Schritt, nicht automatisch beim Speichern der Twig-Datei. Ohne Rebuild bleibt die Seite optisch auf dem alten Stand (kein Fehler, nur "noch nicht kompiliert"). Für aktive Arbeit an Templates deshalb `npm run watch` im Hintergrund laufen lassen, statt manuell nach jeder Änderung `npm run dev` aufzurufen.
 
 **Wichtig:** Damit kompiliertes CSS/JS überhaupt geladen wird, muss ein Template `base.html.twig` erweitern (`{% extends 'base.html.twig' %}`) — nur dort stehen `encore_entry_link_tags('app')`/`encore_entry_script_tags('app')`. Ein eigenständiges Template ohne `extends` bekommt keine Stylesheets/Scripts, Tailwind-Klassen darin bleiben unsichtbar ohne Fehlermeldung.
 
