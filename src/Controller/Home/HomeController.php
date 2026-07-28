@@ -15,4 +15,10 @@ class HomeController extends AbstractController
     {
         return $this->render('home/home.html.twig');
     }
+
+    #[Route('/projekte', name: '_projects')]
+    public function renderProjects(Request $request):Response
+    {
+        return $this->render('projects/projects.html.twig');
+    }
 }

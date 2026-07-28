@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'base_shop.html.twig' %}
 
 {% block body %}
     {% include 'product/categories.html.twig' %}
@@ -8,13 +8,19 @@
         </div>
         <ul class="col-span-4 flex flex-col gap-2">
             {% for product in products %}
-            <li>
+            <li class="h-20 w-full border border-black rounded-md p-4">
                 <a href="{{ path('product_details_show', {'slug': product.slug}) }}">
-                    <div class="h-40 w-full border border-black rounded-md">
-                        <p>{{ product.name }}
-                            <span>{{ product.price }}</span>
-                            <span>{{ product.stock }}</span>
-                        </p>
+                    <div class="flex justify-between">
+                        <div class="w-36 h-auto  bg-red-50">
+                           <img alt="{{ product.name }}" src="">
+                        </div>
+                        <div class="">
+                            <p>{{ product.name }}
+                            </p>
+                        </div>
+                        <div class="w-48">
+                            <span class="text-red-500 bold">{{ product.price }}</span>
+                        </div>
                     </div>
                 </a>
             </li>

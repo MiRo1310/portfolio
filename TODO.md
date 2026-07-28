@@ -108,6 +108,11 @@ Details/Hintergrund siehe [[KONZEPT.md]]. Reihenfolge ist als Empfehlung gedacht
 
 **Lernfokus:** Testbarkeit als Resultat guter OOP-Trennung — hier zeigt sich, ob Phase 1–8 sauber entkoppelt waren.
 
+## Frontend-Tooling (Backlog, phasenübergreifend)
+
+- [ ] `.enableTypeScriptLoader()` in `webpack.config.js` einkommentieren + `typescript` und `ts-loader` als devDependency installieren (beides nur peerDependency von Encore, wird nicht automatisch mitinstalliert)
+- [ ] `.enableVueLoader()` in `webpack.config.js` ergänzen (aktuell nicht mal auskommentiert vorhanden) + `vue`, `vue-loader`, `@vue/compiler-sfc` als devDependency installieren, sobald erste Vue-Komponente geplant ist
+
 ## Phase 10 — Portfolio-Feinschliff
 
 - [ ] README: Projektbeschreibung, Screenshots, Setup-Anleitung

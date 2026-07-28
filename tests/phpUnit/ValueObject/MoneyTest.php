@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\ValueObject;
+namespace App\Tests\phpUnit\ValueObject;
 
 use App\Entity\ValueObject\Money;
 use InvalidArgumentException;

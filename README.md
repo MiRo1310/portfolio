@@ -94,25 +94,30 @@ Konfiguration in `webpack.config.js` (`.enableSassLoader()`, `.enablePostCssLoad
 
 Abhängigkeiten installieren:
 ```
-npm install
+yarn install
 ```
 
 **Dev-Server mit Live-Reload (empfohlen für aktive Frontend-Arbeit):**
 ```
-npm run dev-server
+yarn dev-server
 ```
 Läuft unter `http://localhost:8080`. Symfony erkennt automatisch, dass der Dev-Server aktiv ist, und lädt Assets von dort statt aus `public/build/` — **zusätzlich** weiterhin `php -S localhost:8000 -t public` in einem zweiten Terminal laufen lassen und die Seite über Port 8000 aufrufen, nicht über 8080.
 
 Alternativen ohne Live-Reload:
 ```
-npm run watch   # baut bei jeder Änderung automatisch neu, kein Browser-Auto-Reload
-npm run dev     # einmaliger Dev-Build
-npm run build   # Produktions-Build (minifiziert, gehashte Dateinamen)
+yarn watch   # baut bei jeder Änderung automatisch neu, kein Browser-Auto-Reload
+yarn dev     # einmaliger Dev-Build
+yarn build   # Produktions-Build (minifiziert, gehashte Dateinamen)
 ```
 
-**Tailwind-Klassen im Template geändert/neu gesetzt → neu bauen nötig.** Tailwind v4 scannt beim Build automatisch die Projektdateien (auch `.twig`) nach tatsächlich verwendeten Klassennamen und erzeugt nur dafür die passende CSS-Regel — das passiert beim Build-Schritt, nicht automatisch beim Speichern der Twig-Datei. Ohne Rebuild bleibt die Seite optisch auf dem alten Stand (kein Fehler, nur "noch nicht kompiliert"). Für aktive Arbeit an Templates deshalb `npm run dev-server` bzw. `npm run watch` im Hintergrund laufen lassen, statt manuell nach jeder Änderung `npm run dev` aufzurufen.
+**Tailwind-Klassen im Template geändert/neu gesetzt → neu bauen nötig.** Tailwind v4 scannt beim Build automatisch die Projektdateien (auch `.twig`) nach tatsächlich verwendeten Klassennamen und erzeugt nur dafür die passende CSS-Regel — das passiert beim Build-Schritt, nicht automatisch beim Speichern der Twig-Datei. Ohne Rebuild bleibt die Seite optisch auf dem alten Stand (kein Fehler, nur "noch nicht kompiliert"). Für aktive Arbeit an Templates deshalb `yarn dev-server` bzw. `yarn watch` im Hintergrund laufen lassen, statt manuell nach jeder Änderung `yarn dev` aufzurufen.
 
-**Stolperfalle: Endlos-Rebuild-Loop.** `webpack-dev-server` fehlte ursprünglich in `package.json` (`npm install webpack-dev-server --save-dev` nötig). Zusätzlich scannt Tailwinds automatische Source-Erkennung standardmäßig auch `public/` (wegen `public/index.php`) — da Encore bei jedem Build `manifest.json`/`entrypoints.json` nach `public/build/` schreibt, hat das den Watcher immer wieder neu ausgelöst → sofortiger erneuter Build → Endlosschleife, mehrere Rebuilds pro Sekunde, Browser lädt pausenlos neu. Fix ist die `@source not "../../public";`-Zeile in `tailwind.css`.
+**Stolperfalle: Endlos-Rebuild-Loop.** `webpack-dev-server` fehlte ursprünglich in `package.json` (`yarn add -D webpack-dev-server` nötig). Zusätzlich scannt Tailwinds automatische Source-Erkennung standardmäßig auch `public/` (wegen `public/index.php`) — da Encore bei jedem Build `manifest.json`/`entrypoints.json` nach `public/build/` schreibt, hat das den Watcher immer wieder neu ausgelöst → sofortiger erneuter Build → Endlosschleife, mehrere Rebuilds pro Sekunde, Browser lädt pausenlos neu. Fix ist die `@source not "../../public";`-Zeile in `tailwind.css`.
+
+**Stolperfalle: fehlende peerDependencies unter Yarn.** `@symfony/webpack-encore` deklariert `webpack`, `webpack-cli`, `@babel/core`, `@babel/preset-env` u. a. nur als `peerDependencies`, nicht als eigene Dependencies. npm 7+ installiert fehlende Peers automatisch mit, Yarn Classic (1.x) tut das nicht — Folge ist `ERR_MODULE_NOT_FOUND` beim Ausführen von `yarn dev`/`yarn watch`. Fehlende Pakete einzeln nachinstallieren, z. B.:
+```
+yarn add -D webpack webpack-cli @babel/core @babel/preset-env
+```
 
 **Wichtig:** Damit kompiliertes CSS/JS überhaupt geladen wird, muss ein Template `base.html.twig` erweitern (`{% extends 'base.html.twig' %}`) — nur dort stehen `encore_entry_link_tags('app')`/`encore_entry_script_tags('app')`. Ein eigenständiges Template ohne `extends` bekommt keine Stylesheets/Scripts, Tailwind-Klassen darin bleiben unsichtbar ohne Fehlermeldung.
 

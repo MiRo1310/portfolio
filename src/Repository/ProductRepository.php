@@ -33,6 +33,14 @@ class ProductRepository extends ServiceEntityRepository
             ;
         }
 
+        public function findBySlug(string $slug): ?Product{
+            return $this->createQueryBuilder('p')
+                ->where('p.slug = :slug')
+                ->setParameter('slug', $slug)
+                ->getQuery()
+                ->getOneOrNullResult();
+        }
+
         public function findActive(): array
         {
             return $this->createActiveQueryBuilder()
