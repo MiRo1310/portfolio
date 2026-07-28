@@ -6,4 +6,5 @@ import './controllers/csrf_protection_controller.js';
  * This file is compiled and included onto the page by Webpack Encore
  * (see webpack.config.js and templates/base.html.twig).
  */
-import './styles/app.scss';
+import './styles/tailwind.css';
+import './styles/index.scss';

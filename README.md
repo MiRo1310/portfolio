@@ -86,7 +86,7 @@ composer db-reset
 
 ## Frontend / Assets (Webpack Encore, Sass, Tailwind)
 
-Bundle: `symfony/webpack-encore-bundle` (Node.js-basiert, bewusst statt AssetMapper gewählt — u. a. wegen späterer Vue-Komponenten, die mit AssetMapper/Importmaps nicht gut funktionieren). Einstiegspunkte: `assets/app.js` (JS), `assets/styles/app.scss` (Sass + `@import "tailwindcss";`), Konfiguration in `webpack.config.js` (`.enableSassLoader()`, `.enablePostCssLoader()`), Tailwind-PostCSS-Plugin in `postcss.config.js`.
+Bundle: `symfony/webpack-encore-bundle` (Node.js-basiert, bewusst statt AssetMapper gewählt — u. a. wegen späterer Vue-Komponenten, die mit AssetMapper/Importmaps nicht gut funktionieren). Einstiegspunkte: `assets/app.js` (JS), `assets/styles/index.scss` (Sass + `@import "tailwindcss";`), Konfiguration in `webpack.config.js` (`.enableSassLoader()`, `.enablePostCssLoader()`), Tailwind-PostCSS-Plugin in `postcss.config.js`.
 
 Abhängigkeiten installieren:
 ```
