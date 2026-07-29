@@ -1,0 +1,13 @@
+.btn {
+    @apply px-2 py-1 rounded-md text-base cursor-pointer;
+
+    &--blue {
+        @apply bg-blue-800;
+
+        &:hover {
+            @apply bg-blue-800/70
+        }
+    }
+}
+
+

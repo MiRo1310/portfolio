@@ -1,7 +1,28 @@
 {% extends 'base_shop.html.twig' %}
 
 {% block body %}
+<div class="flex justify-center mt-12">
+    <div class="w-80">
+        <div class="bg-red-50 size-40 ">
+            <img alt="Product image" src="">
+        </div>
+    </div>
+    <div>
+        <p> {{ product.name }}</p>
+        <span>{{ product.price }}</span>
 
-    {{ product.name }}
+        <div class="mt-4">
+            {% if product.stock > 0 %}
+            <label>
+                <input type="number" value="1">
+            </label>
+            <button class="btn btn--blue">Zum Warenkorb</button>
+            {% else %}
+                <button class="btn btn--blue">Benachrichtigen lassen</button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
 {% endblock %}
 
