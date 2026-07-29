@@ -1,4 +1,0 @@
-{% set categories = categories ?? [] %}
-
-<a href="{{ path('product_list') }}">Alles</a>
-{% include 'product/category.html.twig' with {'categories' :  categories|filter(c => c.parent == null)} %}

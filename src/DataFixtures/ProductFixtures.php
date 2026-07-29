@@ -21,7 +21,7 @@ class ProductFixtures extends Fixture implements DependentFixtureInterface
 
         $productsData = [
             ['name' => 'USB-C Ladekabel 2m', 'price' => 1050, 'stock' => 1, 'categories'=> [CategoryFixtures::Electronic]],
-            ['name' => 'Bluetooth Kopfhörer', 'price' => 4999, 'categories'=> [CategoryFixtures::Electronic, CategoryFixtures::Headphones], 'stock' => 10],
+            ['name' => 'Bluetooth Kopfhörer', 'price' => 4999, 'categories'=> [CategoryFixtures::Headphones], 'stock' => 10],
         ];
 
         $slugger = new AsciiSlugger();

@@ -1,0 +1,6 @@
+{% for category in categories %}
+    <a class="ml-2" href="{{ path('shop_listing', {category: category.id}) }}">{{ category.name }}</a>
+{% if category.children|length %}
+    {%  include 'shop/product/category.html.twig' with {'categories' : category.children } %}
+        {% endif %}
+{% endfor %}
