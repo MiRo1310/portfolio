@@ -21,6 +21,10 @@
     </head>
     <body>
         {% include 'shop/layout/header.html.twig' %}
-        {% block body %}{% endblock %}
+        {% include 'shop/product/categories.html.twig' %}
+        <div class="p-2">
+            {% include 'shop/components/breadcrumb.html.twig' %}
+            {% block body %}{% endblock %}
+        </div>
     </body>
 </html>

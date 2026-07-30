@@ -22,12 +22,12 @@ class ProductRepository extends ServiceEntityRepository
                 ->where('p.stock > 0')
                 ->orderBy('p.id', 'ASC');
         }
-        public function findActiveByCategory(int $categoryId): array
+        public function findActiveByCategorySlug(string $categorySlug): array
         {
             return $this->createActiveQueryBuilder()
                 ->innerJoin('p.categories', 'c')
-                ->andWhere('c.id = :id')
-                ->setParameter('id', $categoryId)
+                ->andWhere('c.slug = :slug')
+                ->setParameter('slug', $categorySlug)
                 ->getQuery()
                 ->getResult()
             ;
