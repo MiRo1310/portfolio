@@ -30,19 +30,22 @@ class ShopProductController extends AbstractController
     }
 
     #[Route('/{path}', name: '_listing', requirements: ['path' => '.+'])]
-    public function getProductList(string $path):Response
+    public function getProductList(Request $request, string $path):Response
     {
+        $page = $request->query->getInt('page', 1);
+        $perPage = $request->query->getInt('perPage', 10);
 
-        $products = $this->productRepository->findActiveByCategorySlug($path);
+        $result = $this->productRepository->findActiveByCategorySlugWithPagination($path, $page , $perPage);
 
         $category = $this->categoryRepository->findOneBy(['slug' => $path]);
         if($category === null) {
             throw new NotFoundHttpException();
         }
 
+        $result->setCategory($category);
         $breadcrumbs = $this->breadcrumbService->build($category);
 
-        return $this->render('shop/product/listing.html.twig', ['products' => $products, 'categories' => $this->getCategories(), 'breadcrumbs' => $breadcrumbs] );
+        return $this->render('shop/product/listing.html.twig', ['result' => $result, 'categories' => $this->getCategories(), 'breadcrumbs' => $breadcrumbs] );
     }
 
     /**
