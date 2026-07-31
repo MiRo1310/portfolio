@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Breadcrumb;
+namespace App\ValueObject;
 
 class Breadcrumb
 {

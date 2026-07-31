@@ -2,9 +2,9 @@
 
 namespace App\Services\Breadcrumb;
 
-use App\Breadcrumb\Breadcrumb;
 use App\Entity\Category;
 use App\Entity\Product;
+use App\ValueObject\Breadcrumb;
 
 class BreadcrumbService
 {
