@@ -1,0 +1,31 @@
+{% set id = id|default(null) %}
+{% set classWrapper = classWrapper|default("") %}
+{% set path = routeParams.path|default("") %}
+
+<div class="{{ classWrapper }}" id="{{ id }}" data-list-wrapper>
+    {% block content %}
+    {% endblock %}
+    <div class="flex items-center justify-between gap-4 mt-6"
+         data-route="{{ path( route , {'path': path }) }}">
+        <div class="flex items-center gap-1">
+            {% for i in 1..result.totalPages %}
+                <a href="{{ path( route , {'page': i, 'path': path , 'perPage': result.perPage}) }}"
+                   class="flex h-9 w-9 items-center justify-center rounded-md border {{ i == result.page ? 'border-black bg-black text-white' : 'border-black/20 hover:border-black' }}"
+                   data-pagination-page
+                    {% if i == result.page %} data-active="{{ i }}" {% endif %}
+                >
+                    {{ i }}
+                </a>
+            {% endfor %}
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+            Pro Seite
+            <select name="itemsPerPage" class="rounded-md border border-black/20 px-2 py-1" data-pagination-per-page
+            >
+                {% for value in constant('SELECTABLE_PER_PAGE', result) %}
+                    <option value="{{ value }}" {{ value == result.perPage ? 'selected' }}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+</div>

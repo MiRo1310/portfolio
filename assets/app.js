@@ -8,3 +8,4 @@ import './controllers/csrf_protection_controller.js';
  */
 import './styles/tailwind.css';
 import './styles/index.scss';
+import './ts/index.ts'
