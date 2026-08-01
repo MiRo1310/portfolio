@@ -3,6 +3,7 @@
 namespace App\Controller\Shop\Product;
 
 use App\Entity\Category;
+use App\Enum\ProductSort;
 use App\Repository\CategoryRepository;
 use App\Repository\ProductRepository;
 use App\Services\Breadcrumb\BreadcrumbService;
@@ -32,6 +33,7 @@ class ShopProductController extends AbstractController
         $page = $request->query->getInt('page', 1);
         $correctedPage = $page;
         $perPage = $request->query->getInt('perPage', 10);
+        $orderBy = $request->query->getString('orderBy', "");
 
         $totalCount = $this->productRepository->countActiveByCategorySlug($path);
         $normalizedPerPage = $this->normalizePerPage($perPage);
@@ -45,10 +47,12 @@ class ShopProductController extends AbstractController
                 'path' => $path,
                 'page' => $correctedPage,
                 'perPage' => $normalizedPerPage,
+                'orderBy' => $orderBy,
             ]);
         }
+        $sort = ProductSort::tryFrom($orderBy);
 
-        $result = $this->productRepository->findActiveByCategorySlugWithPagination($path, $page, $perPage, $totalCount);
+        $result = $this->productRepository->findActiveByCategorySlugWithPagination($path, $page, $perPage, $totalCount, $sort);
 
         $category = $this->categoryRepository->findOneBy(['slug' => $path]);
         if ($category === null) {
@@ -60,7 +64,8 @@ class ShopProductController extends AbstractController
         $renderData = [
             'result' => $result,
             'route' => 'shop_listing',
-            'routeParams' => ['path' => $category->getSlug(), 'id' => 'shopListing']
+            'routeParams' => ['path' => $category->getSlug(), 'id' => 'shopListing'],
+            'sortOptions' => ProductSort::cases(),
         ];
 
         if ($request->isXmlHttpRequest()) {

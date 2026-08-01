@@ -4,6 +4,7 @@ namespace App\ValueObject;
 
 use App\Entity\Category;
 use App\Entity\Product;
+use App\Enum\ProductSort;
 
 class PaginatedResult
 {
@@ -11,14 +12,23 @@ class PaginatedResult
     private int $totalPages;
 
     public function __construct(
-        private readonly array $items,
-        private readonly int   $page,
-        private readonly int   $perPage,
-        private readonly int   $totalCount,
+        private readonly array        $items,
+        private readonly int          $page,
+        private readonly int          $perPage,
+        private readonly int          $totalCount,
+        private readonly ?ProductSort $sort,
 
     )
     {
         $this->totalPages = ceil($this->totalCount / $this->perPage);
+    }
+
+    /**
+     * @return ProductSort|null
+     */
+    public function getSort(): ?ProductSort
+    {
+        return $this->sort;
     }
 
     /**
