@@ -6,10 +6,10 @@
     {% block content %}
     {% endblock %}
     <div class="flex items-center justify-between gap-4 mt-6"
-         data-route="{{ path( route , {'path': path }) }}">
+         data-route="{{ path( route , {'path': path }) }}" data-sort="{{ result.sort ? result.sort.value : null }}">
         <div class="flex items-center gap-1">
             {% for i in 1..result.totalPages %}
-                <a href="{{ path( route , {'page': i, 'path': path , 'perPage': result.perPage}) }}"
+                <a href="{{ path( route , {'page': i, 'path': path , 'perPage': result.perPage, 'orderBy':result.sort ? result.sort.value : null}) }}"
                    class="flex h-9 w-9 items-center justify-center rounded-md border {{ i == result.page ? 'border-black bg-black text-white' : 'border-black/20 hover:border-black' }}"
                    data-pagination-page
                     {% if i == result.page %} data-active="{{ i }}" {% endif %}

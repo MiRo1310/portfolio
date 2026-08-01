@@ -32,14 +32,18 @@ async function selectPerPageClick(event: Event) {
     }
     const selectedPageItems = (event.target as HTMLElement)?.querySelector('option:checked')?.getAttribute('value')
     const route = wrapper.querySelector('[data-route]')?.getAttribute('data-route')
+    const sort = wrapper.querySelector('[data-sort]')?.getAttribute('data-sort')
+    // const selectedPageItems = wrapper.querySelector('[data-items-per-page]')?.getAttribute('data-items-per-page')
 
     if (!selectedPageItems || !route) {
         return
     }
 
     event.preventDefault();
-    const href = `${route}?page=1&perPage=${selectedPageItems}`
-
+    let href = `${route}?page=1&perPage=${selectedPageItems}`
+    if (sort) {
+        href += `&orderBy=${sort}`
+    }
     await setResponse(wrapper, href)
 }
 
