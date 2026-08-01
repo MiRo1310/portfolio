@@ -1,34 +1,11 @@
 {% extends 'shop/layout/index.html.twig' %}
 
 {% block body %}
-{% set products = result.items %}
+
     <div class="grid grid-cols-8">
         <div class="col-span-2">
             Filter
         </div>
-        <div class="col-span-4">
-        <ul class="flex flex-col gap-2">
-            {% for product in products %}
-            <li class="h-20 w-full border border-black rounded-md p-4">
-                <a href="{{ path('product_details_show', {'slug': product.slug}) }}">
-                    <div class="flex justify-between">
-                        <div class="w-36 h-auto  bg-red-50">
-                           <img alt="{{ product.name }}" src="">
-                        </div>
-                        <div class="">
-                            <p>{{ product.name }}
-                            </p>
-                        </div>
-                        <div class="w-48">
-                            <span class="text-red-500 bold">{{ product.price }}</span>
-                        </div>
-                    </div>
-                </a>
-            </li>
-            {% endfor %}
-        </ul>
-
-        {% include 'components/pagination/pagination.html.twig' %}
-        </div>
+        {% include 'shop/product/_listingContent.html.twig' %}
     </div>
 {% endblock %}

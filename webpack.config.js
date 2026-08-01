@@ -65,7 +65,10 @@ Encore
     .enablePostCssLoader()
 
     // uncomment if you use TypeScript
-    //.enableTypeScriptLoader()
+    .enableTypeScriptLoader((tsConfig) => {
+        tsConfig.configFile = 'tsconfig.json'
+    })
+    .enableForkedTypeScriptTypesChecking()
 
     // uncomment if you use React
     //.enableReactPreset()
