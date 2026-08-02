@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Enum\UserRole;
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -33,9 +35,55 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'json')]
     private array $roles = [UserRole::Customer->value];
 
+    #[ORM\OneToMany(targetEntity: Address::class, mappedBy: 'user')]
+    private Collection $addresses;
+
+    #[ORM\Column(type: 'boolean')]
+    private bool $newsletterSubscribed = false;
+
+    #[ORM\Column(type: 'datetime_immutable',)]
+    private \DateTimeImmutable $privacyPolicyAcceptedAt;
+
     public function __construct(string $email)
     {
         $this->email = $email;
+        $this->addresses = new ArrayCollection();
+        $this->privacyPolicyAcceptedAt = new \DateTimeImmutable();
+
+    }
+
+    public function getPrivacyPolicyAcceptedAt(): \DateTimeImmutable
+    {
+        return $this->privacyPolicyAcceptedAt;
+    }
+
+    public function getNewsletterSubscribed(): bool
+    {
+        return $this->newsletterSubscribed;
+    }
+
+    /**
+     * @param bool $newsletterSubscribed
+     */
+    public function setNewsletterSubscribed(bool $newsletterSubscribed): void
+    {
+        $this->newsletterSubscribed = $newsletterSubscribed;
+    }
+
+    /**
+     * @return Collection
+     */
+    public function getAddresses(): Collection
+    {
+        return $this->addresses;
+    }
+
+    /**
+     * @param Collection $addresses
+     */
+    public function setAddresses(Collection $addresses): void
+    {
+        $this->addresses = $addresses;
     }
 
     /**
