@@ -1,8 +1,11 @@
 {% extends 'shop/layout/index.html.twig' %}
 
   {% block body %}
-      <h1>Login</h1>
+      <h1 class="mb-8 font-bold">Anmelden</h1>
 
+      <p class="text-xs mb-4">Oder
+          <a href="{{ path('app_register') }}" class="link">neues Kundenkonto anlegen</a>
+      </p>
       {% if error %}
           <div class="text-red-500">
               {{ error.messageKey|trans(error.messageData, 'security') }}
@@ -23,4 +26,6 @@
           </div>
           <button class="btn btn--blue" type="submit">Einloggen</button>
       </form>
+
+
   {% endblock %}

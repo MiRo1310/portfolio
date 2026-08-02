@@ -22,8 +22,8 @@
     }
 }
 
-.label {
-    @apply block text-sm font-medium;
+.label, .form-label {
+    @apply block text-sm font-medium mb-1;
 
     .input {
         @apply mt-1;
