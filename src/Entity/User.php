@@ -54,6 +54,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->hashedPassword = $hashedPassword;
     }
 
+    public function getPassword(): string
+    {
+        return $this->hashedPassword;
+    }
+
     public function getRoles(): array
     {
         return array_unique([...$this->roles, UserRole::Customer->value]);
