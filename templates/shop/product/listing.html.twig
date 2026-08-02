@@ -1,24 +1,12 @@
 {% extends 'shop/layout/index.html.twig' %}
 
-{% set sortOptions = sortOptions|default(null) %}
-
 {% block body %}
 
-    <div class="grid grid-cols-8">
+    <div class="grid grid-cols-12">
         <div class="col-span-2">
             Filter
         </div>
         {% include 'shop/product/_listingContent.html.twig' %}
-        {% if sortOptions %}
-            <div class="col-span-2">
-                Sortierung
-                {% for option in sortOptions %}
-                    <a href="{{ path(route, {'page': 1, 'path': routeParams.path, 'perPage': result.perPage, 'orderBy': option.value}) }}"
-                       data-pagination-page>
-                        {{ option.label }}
-                    </a>
-                {% endfor %}
-            </div>
-        {% endif %}
+
     </div>
 {% endblock %}

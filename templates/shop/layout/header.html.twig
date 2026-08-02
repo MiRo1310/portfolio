@@ -1,9 +1,13 @@
-<header class="grid grid-cols-3">
+<header class="grid grid-cols-3 fixed top-0 left-0 right-0">
     <a href="{{ path("shop_home") }}" class="w-24 h-12 col-span-1">
         <img alt="Logo" src="{{ asset('images/logo.jpg') }}">
     </a>
     <div class="col-span-1">
-        <button>Kategorien</button>
+        {#        TODO Vue Komponente #}
+        <details>
+            <summary>Kategorien</summary>
+            {% include 'shop/product/_categories.html.twig' %}
+        </details>
         <label>
             <input type="text" placeholder="Search...">
         </label>
