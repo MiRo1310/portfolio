@@ -1,0 +1,18 @@
+{% set sortOptions = sortOptions|default(null) %}
+
+{% if sortOptions %}
+    <div class="mb-4 flex flex-col items-end">
+        {#        TODO Sortierung #}
+        <div>
+            <span class="text-xs text-bold"> Sortierung</span>
+            <div class="bg-gray-100 flex flex-col w-48 px-2 py-1">
+                {% for option in sortOptions %}
+                    <a href="{{ path(route, {'page': 1, 'path': routeParams.path, 'perPage': result.perPage, 'orderBy': option.value}) }}"
+                       data-pagination-page>
+                        {{ option.label }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endif %}
