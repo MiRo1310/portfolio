@@ -2,11 +2,11 @@
 
 namespace App\Enum;
 
-enum Country
+enum Country: string
 {
-    case Germany;
-    case France;
-    case Italy;
-    case Netherlands;
-    case Spain;
+    case Germany = 'Germany';
+    case France = 'France';
+    case Italy = 'Italy';
+    case Netherlands = 'Netherlands';
+    case Spain = 'Spain';
 }
