@@ -41,7 +41,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'boolean')]
     private bool $newsletterSubscribed = false;
 
-    #[ORM\Column(type: 'datetime_immutable',)]
+    #[ORM\Column()]
     private \DateTimeImmutable $privacyPolicyAcceptedAt;
 
     public function __construct(string $email)
@@ -49,7 +49,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->email = $email;
         $this->addresses = new ArrayCollection();
         $this->privacyPolicyAcceptedAt = new \DateTimeImmutable();
-
     }
 
     public function getPrivacyPolicyAcceptedAt(): \DateTimeImmutable

@@ -2,9 +2,9 @@
 
 namespace App\Enum;
 
-enum Gender
+enum Gender: string
 {
-    case Male;
-    case Female;
-    case Other;
+    case Male = 'male';
+    case Female = 'female';
+    case Other = 'other';
 }

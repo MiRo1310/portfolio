@@ -30,6 +30,7 @@ class RegistrationFormType extends AbstractType
                 'label_attr' => ['class' => 'form-label'],
                 'constraints' => [new NotBlank(), new Length(min: 8, max: 20)],
             ])
+            ->add('address', AddressFormType::class, ['mapped' => false])
             ->add('submit', SubmitType::class, [
                 'label' => 'Registrieren',
                 'attr' => ['class' => 'btn btn--blue'],
