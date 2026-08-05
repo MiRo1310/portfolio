@@ -13,6 +13,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Valid;
 
 class RegistrationFormType extends AbstractType
 {
@@ -36,6 +37,7 @@ class RegistrationFormType extends AbstractType
             ])
             ->add('address', AddressFormType::class, [
                 'mapped' => false,
+                'constraints' => [new Valid()],
                 'label_attr' => ['class' => 'test'],
                 'label' => 'Allgemeine Angaben'])
             ->add('submit', SubmitType::class, [

@@ -2,6 +2,11 @@
 @use "./input";
 @use "./layout";
 @use "./link";
+@use "./select";
+@use "./components";
+
+@use "./form/index";
+
 
 @reference "./tailwind.css";
 
