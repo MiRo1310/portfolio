@@ -1,5 +1,5 @@
 .input {
-    @apply w-full rounded-md border border-black/20 px-3 py-2 text-base bg-white mb-4;
+    @apply w-full rounded-md border border-black/20 px-3 py-2 text-sm bg-white mb-4;
 
     &:focus {
         @apply outline-none border-black;
@@ -23,7 +23,7 @@
 }
 
 .label, .form-label {
-    @apply block text-sm font-medium mb-1;
+    @apply block text-xs font-medium mb-1;
 
     .input {
         @apply mt-1;

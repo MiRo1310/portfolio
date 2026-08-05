@@ -1,0 +1,12 @@
+.registration {
+    @apply grid grid-cols-12;
+
+    &__wrapper {
+        @apply col-start-5 col-end-8
+    }
+
+    &__title {
+        @apply mt-6 mb-4 text-base font-bold;
+    }
+
+}
