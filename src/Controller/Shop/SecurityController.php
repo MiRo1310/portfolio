@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Form\RegistrationFormType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -20,6 +21,7 @@ class SecurityController extends AbstractController
     public function __construct(
         private UserPasswordHasherInterface $passwordHasher,
         private EntityManagerInterface      $entityManager,
+        private Security                    $security,
     )
     {
 
@@ -59,6 +61,7 @@ class SecurityController extends AbstractController
 
             $this->entityManager->persist($user);
             $this->entityManager->flush();
+            $this->security->login($user);
             return $this->redirectToRoute('shop_home');
         }
 

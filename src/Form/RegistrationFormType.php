@@ -18,19 +18,26 @@ class RegistrationFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+
+        // https://symfony.com/doc/current/reference/forms/types.html
         $builder
             ->add('email', EmailType::class, [
                 'attr' => ['class' => 'form-control input'],
                 'label_attr' => ['class' => 'form-label'],
-                'empty_data' => ''
+                'empty_data' => '',
+                'label' => 'E-mail-Adresse',
             ])
             ->add('plainPassword', PasswordType::class, [
                 'mapped' => false,
                 'attr' => ['autocomplete' => 'new-password', 'class' => 'form-control input'],
                 'label_attr' => ['class' => 'form-label'],
+                'label' => 'Passwort',
                 'constraints' => [new NotBlank(), new Length(min: 8, max: 20)],
             ])
-            ->add('address', AddressFormType::class, ['mapped' => false])
+            ->add('address', AddressFormType::class, [
+                'mapped' => false,
+                'label_attr' => ['class' => 'test'],
+                'label' => 'Allgemeine Angaben'])
             ->add('submit', SubmitType::class, [
                 'label' => 'Registrieren',
                 'attr' => ['class' => 'btn btn--blue'],

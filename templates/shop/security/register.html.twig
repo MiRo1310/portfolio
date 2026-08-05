@@ -1,7 +1,11 @@
 {% extends 'shop/layout/index.html.twig' %}
 
   {% block body %}
+      <div class="registration">
+          <div class="registration__wrapper">
+              <p class="registration__title">Neues Kundenkonto anlegen</p>
 
-      {{ form(registrationForm,  {'attr': {'novalidate': 'novalidate'}}) }}
-
+              {{ form(registrationForm,  {'attr': {'novalidate': 'novalidate'}}) }}
+          </div>
+      </div>
   {% endblock %}
