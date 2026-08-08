@@ -25,31 +25,27 @@ class Address
     #[ORM\Column(type: 'string', nullable: true, enumType: Gender::class)]
     private ?Gender $gender = Gender::Other;
 
-    #[Assert\NotBlank]
+
     #[ORM\Column(type: 'string', length: 255)]
     private string $prename;
 
-    #[Assert\NotBlank]
+
     #[ORM\Column(type: 'string', length: 255)]
     private string $name;
 
-    #[Assert\NotBlank]
+
     #[ORM\Column(type: 'string', length: 255)]
     private string $street;
 
-    #[Assert\NotBlank]
     #[ORM\Column(type: 'string', length: 10)]
     private string $houseNumber;
-
 
     #[ORM\Column(type: 'string', length: 10, nullable: true)]
     private ?string $addressAddition = null;
 
-    #[Assert\NotBlank]
     #[ORM\Column(type: 'string', length: 255)]
     private string $city;
 
-    #[Assert\NotBlank]
     #[ORM\Column(type: 'string', length: 255)]
     private string $postalCode;
 
