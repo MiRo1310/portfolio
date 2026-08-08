@@ -2,7 +2,6 @@
 
 namespace App\Controller\Shop\Product;
 
-use App\Entity\Category;
 use App\Enum\ProductSort;
 use App\Repository\CategoryRepository;
 use App\Repository\ProductRepository;
@@ -74,16 +73,7 @@ class ShopProductController extends AbstractController
 
         return $this->render('shop/product/listing.html.twig', [
             ...$renderData,
-            'categories' => $this->getCategories(),
             'breadcrumbs' => $breadcrumbs]);
-    }
-
-    /**
-     * @return Category[] array
-     */
-    private function getCategories(): array
-    {
-        return $this->categoryRepository->findAll();
     }
 
     private function normalizePerPage(int $requested): int
