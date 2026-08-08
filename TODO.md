@@ -38,17 +38,18 @@ Details/Hintergrund siehe [[KONZEPT.md]]. Reihenfolge ist als Empfehlung gedacht
 - [x] `Repository\ProductRepository` mit eigenen Query-Methoden (z. B. `findActiveByCategory`, `findActive`)
 - [x] Product/Category-Beziehung von `ManyToOne` auf `ManyToMany` umbauen (Entity-Mapping, Migration, Fixtures, Repository-Query, Controller/Template anpassen)
 - [x] Controller + Twig-Template: Produktliste mit Kategorie-Filter
-- [ ] Kategoriebaum rekursiv rendern (Twig-Include oder rekursive PHP-Methode)
-- [ ] Produkt-Detailseite
-- [ ] Einfache Sortierung/Pagination (Symfony Paginator o. ä.)
+- [x] Kategoriebaum rekursiv rendern (Twig-Include oder rekursive PHP-Methode)
+- [x] Produkt-Detailseite
+- [x] Einfache Sortierung/Pagination (manuell über `QueryBuilder`, bewusst gegen `KnpPaginatorBundle` entschieden, siehe `PaginatedResult`-VO)
 
 **Lernfokus:** Repository-Pattern, Twig-Vererbung/Includes, rekursive Methoden.
 
 ## Phase 3 — Benutzerkonten
 
-- [ ] `Entity\User` (Symfony Security), `Enum\UserRole`
-- [ ] Registrierung + Login (Symfony Security Component, Passwort-Hashing)
-- [ ] Profilseite, `ValueObject\Address` bzw. `Entity\Address` für Lieferadressen
+- [x] `Entity\User` (Symfony Security), `Enum\UserRole`
+- [x] Registrierung + Login (Symfony Security Component, Passwort-Hashing)
+- [x] `Entity\Address` für Lieferadressen (Entity, Repository, Formular inkl. Validierung)
+- [ ] Profilseite (aktuell in Arbeit: `AccountController`/`account.html.twig` stehen als Platzhalter, noch ohne echten Inhalt zum Anzeigen/Ändern der User-Daten)
 - [ ] Rollenbasierte Zugriffssteuerung (Kunde vs. Admin) testen
 - [ ] `remember_me` konfigurieren ("Angemeldet bleiben"-Checkbox beim Login, eigenes signiertes Cookie unabhängig von der PHP-Session)
 

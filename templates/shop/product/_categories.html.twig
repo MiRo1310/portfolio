@@ -1,5 +1,5 @@
-{% set categories = categories ?? [] %}
+{% set categories = shop_categories() ?? [] %}
 <div class="flex flex-col">
 
-{% include 'shop/product/_category.html.twig' with {'categories' :  categories|filter(c => c.parent == null)} %}
+    {% include 'shop/product/_category.html.twig' with {'categories' :  categories|filter(c => c.parent == null)} %}
 </div>

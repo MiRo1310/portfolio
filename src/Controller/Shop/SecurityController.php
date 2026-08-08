@@ -32,6 +32,10 @@ class SecurityController extends AbstractController
     #[Route('/login', name: '_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
+        if ($this->security->isGranted('IS_AUTHENTICATED_FULLY')) {
+            return $this->redirectToRoute('shop_account');
+        }
+
         $error = $authenticationUtils->getLastAuthenticationError();
         $lastUsername = $authenticationUtils->getLastUsername();
 
