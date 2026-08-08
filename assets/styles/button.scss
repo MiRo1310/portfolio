@@ -9,6 +9,14 @@
         }
     }
 
+    &--red {
+        @apply bg-red-800;
+
+        &:hover {
+            @apply bg-red-800/70;
+        }
+    }
+
     &--neutral {
         @apply bg-black/80 text-white;
 
@@ -19,6 +27,14 @@
 
     &:disabled {
         @apply bg-black/20 text-black/40 cursor-not-allowed;
+    }
+
+    &--micro {
+        @apply px-1 py-px text-[0.6rem];
+    }
+
+    &--small {
+        @apply px-1 py-0.5 text-sm;
     }
 }
 
