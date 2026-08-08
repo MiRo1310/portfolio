@@ -27,13 +27,20 @@ class RegistrationFormType extends AbstractType
                 'label_attr' => ['class' => 'form-label'],
                 'empty_data' => '',
                 'label' => 'E-mail-Adresse',
+                'constraints' => [new NotBlank(null, 'Bitte geben Sie eine E-Mail-Adresse ein')]
             ])
             ->add('plainPassword', PasswordType::class, [
                 'mapped' => false,
                 'attr' => ['autocomplete' => 'new-password', 'class' => 'form-control input'],
                 'label_attr' => ['class' => 'form-label'],
                 'label' => 'Passwort',
-                'constraints' => [new NotBlank(), new Length(min: 8, max: 20)],
+                'constraints' => [
+                    new NotBlank(null, 'Bitte geben Sie ein Passwort ein'),
+                    new Length(
+                        min: 5,
+                        max: 20,
+                        minMessage: 'Ihr Passwort muss mindestens {{ limit }} Zeichen lang sein',
+                        maxMessage: 'Ihr Passwort darf höchstens {{ limit }} Zeichen lang sein')],
             ])
             ->add('address', AddressFormType::class, [
                 'mapped' => false,
