@@ -21,7 +21,7 @@ security:
             form_login:
                 login_path: app_login
                 check_path: app_login
-                default_target_path: shop_home
+                default_target_path: shop_account
             logout:
                 path: app_logout
                 target: shop_home

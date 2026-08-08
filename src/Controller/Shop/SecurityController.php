@@ -24,9 +24,11 @@ class SecurityController extends AbstractController
         private Security                    $security,
     )
     {
-
     }
 
+    // On successful login, the user is redirected to the route named 'shop_account' (which corresponds to the '/shop/account' URL).
+    // This is defined in the config/packages/security.yaml configuration file under the 'default_target_path' parameter for the login form.
+    // If you want to change the redirection after login, you can modify this parameter in your security.yaml file.
     #[Route('/login', name: '_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
@@ -62,7 +64,7 @@ class SecurityController extends AbstractController
             $this->entityManager->persist($user);
             $this->entityManager->flush();
             $this->security->login($user);
-            return $this->redirectToRoute('shop_home');
+            return $this->redirectToRoute('shop_account');
         }
 
         return $this->render('shop/security/register.html.twig', [

@@ -1,0 +1,10 @@
+{% extends 'shop/layout/index.html.twig' %}
+
+{% block body %}
+    <p class="mb-12">
+        Das wird der Account Bereich. Hier können Kunden ihre Daten einsehen und ändern.
+    </p>
+    <div class="flex justify-center">
+        <a href="{{ path('app_logout') }}" class="btn btn--red btn--micro">Ausloggen</a>
+    </div>
+{% endblock %}
