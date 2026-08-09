@@ -1,0 +1,14 @@
+<a class="flex-1 {{ address? '': 'cursor-default' }}"
+   href="{{ address ? path('shop_account_address', {'addressId' : address.id}) : '#' }}">
+    <div class="border-2 border-gray-400 rounded-md p-4 h-full">
+        {% if address %}
+            <p>{{ address.prename }} {{ address.name }}</p>
+            {{ address.street }} {{ address.houseNumber }}<br>
+            {{ address.postalCode }} {{ address.city }}<br>
+            {{ address.country.value }}<br>
+
+        {% else %}
+            <p class="text-sm">Keine Adresse vorhanden</p>
+        {% endif %}
+    </div>
+</a>

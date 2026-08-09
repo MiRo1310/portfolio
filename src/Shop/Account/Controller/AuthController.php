@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Shop\Account\Controller;
 
+use App\Entity\Address;
 use App\Entity\User;
 use App\Shop\Account\Form\RegistrationFormType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -14,6 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Webmozart\Assert\Assert;
 
 #[Route('/shop', name: 'app', priority: 110)]
 class AuthController extends AbstractController
@@ -66,6 +68,9 @@ class AuthController extends AbstractController
             $user->setEmail($form->getData()->getEmail());
 
             $address = $form->get('address')->getData();
+            Assert::isInstanceOf($address, Address::class);
+            $address->setDefaultAddress(true);
+
             $user->addAddress($address);
 
             $this->entityManager->persist($user);

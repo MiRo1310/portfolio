@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use App\Shop\Repository\CategoryRepository;
+use App\Shop\Category\Repository\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -34,7 +34,7 @@ class Category
     #[ORM\ManyToMany(targetEntity: Product::class, mappedBy: 'categories')]
     private Collection $products;
 
-    #[ORM\Column(length:255)]
+    #[ORM\Column(length: 255)]
     private string $slug;
 
     /**
@@ -45,11 +45,13 @@ class Category
         return $this->slug;
     }
 
-    public function setSlug(string $slug): void{
+    public function setSlug(string $slug): void
+    {
         $this->slug = $slug;
     }
 
-    public function __construct(){
+    public function __construct()
+    {
         $this->children = new ArrayCollection();
         $this->products = new ArrayCollection();
     }
@@ -81,7 +83,7 @@ class Category
     {
         $ancestors = $this->getAncestors();
         $slugger = new AsciiSlugger();
-        $names = array_map(fn(Category $category) =>(string) $slugger->slug($category->getName())->lower() ,$ancestors);
+        $names = array_map(fn(Category $category) => (string)$slugger->slug($category->getName())->lower(), $ancestors);
 
         $slug = implode('/', $names);
 
@@ -110,13 +112,13 @@ class Category
     public function removeChild(Category $child): void
     {
         if ($this->children->removeElement($child)) {
-            if ($child->getParent() === $this){
+            if ($child->getParent() === $this) {
                 $child->setParent(null);
             }
         }
     }
 
-    public function setParent(?Category $parent) :void
+    public function setParent(?Category $parent): void
     {
         $this->parent = $parent;
         $this->updateSlug();
@@ -130,16 +132,18 @@ class Category
         return $this->products;
     }
 
-    public function getPath(): string{
+    public function getPath(): string
+    {
         $path = $this->recursiveGetPath($this->getParent());
 
-        return trim( $path . '/' . $this->getName(), '/');
+        return trim($path . '/' . $this->getName(), '/');
     }
 
-    private function recursiveGetPath(?Category $parent): ?string   {
+    private function recursiveGetPath(?Category $parent): ?string
+    {
 
         if ($parent !== null) {
-            return trim('/' .$parent->getName() .$parent->recursiveGetPath($parent->getParent()))  ;
+            return trim('/' . $parent->getName() . $parent->recursiveGetPath($parent->getParent()));
         }
 
         return "";
@@ -148,7 +152,8 @@ class Category
     /**
      * @return Category[] array
      */
-    public function getAncestors(): array{
+    public function getAncestors(): array
+    {
         $ancestors = $this->getRecursiveGetCategories($this->getParent(), []);
         $ancestors[] = $this;
         return $ancestors;
@@ -159,9 +164,10 @@ class Category
      * @param array $array
      * @return Category[] array
      */
-    private function getRecursiveGetCategories(?Category $parent, array $array): array   {
+    private function getRecursiveGetCategories(?Category $parent, array $array): array
+    {
         if ($parent !== null) {
-            $array = $this->getRecursiveGetCategories($parent->getParent(),$array);
+            $array = $this->getRecursiveGetCategories($parent->getParent(), $array);
             $array[] = $parent;
         }
 
