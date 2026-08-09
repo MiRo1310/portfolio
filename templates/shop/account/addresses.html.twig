@@ -1,0 +1,29 @@
+{% extends 'shop/layout/index.html.twig' %}
+
+{% block body %}
+
+    <div class="grid grid-cols-12">
+        <div class="col-start-4 col-end-10">
+            <p class="mb-12">
+                Adressen
+            </p>
+            <div class="flex gap-2 mb-2">
+                {% include 'shop/account/_address_card.html.twig' with {'address' : defaultAddress} %}
+                {% include 'shop/account/_address_card.html.twig' with {'address' : defaultBillingAddress} %}
+            </div>
+
+            <ul class="mb-24">
+                {% for address in addresses %}
+                    <li class="px-4 py-2 border border-gray-400 rounded mb-2 flex-1">
+                        {% include 'shop/account/_address_card.html.twig' with {'address' : address} %}
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="flex justify-center">
+                <a href="{{ path('app_logout') }}" class="btn btn--red btn--micro">Ausloggen</a>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

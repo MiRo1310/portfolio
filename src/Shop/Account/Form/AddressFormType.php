@@ -61,19 +61,19 @@ class AddressFormType extends AbstractType
                 'label_attr' => ['class' => 'form-label'],
                 'empty_data' => '',
             ])
-            ->add('city', TextType::class, [
-                'attr' => ['class' => 'form-control input'],
-                'label_attr' => ['class' => 'form-label'],
-                'label' => 'Stadt',
-                'empty_data' => '',
-                'constraints' => [new NotBlank(null, "Bitte geben Sie eine Stadt ein.")],
-            ])
             ->add('postalCode', TextType::class, [
                 'attr' => ['class' => 'form-control input'],
                 'label_attr' => ['class' => 'form-label'],
                 'label' => 'Postleitzahl',
                 'empty_data' => '',
                 'constraints' => [new NotBlank(null, "Bitte geben Sie eine Postleitzahl ein.")],
+            ])
+            ->add('city', TextType::class, [
+                'attr' => ['class' => 'form-control input'],
+                'label_attr' => ['class' => 'form-label'],
+                'label' => 'Stadt',
+                'empty_data' => '',
+                'constraints' => [new NotBlank(null, "Bitte geben Sie eine Stadt ein.")],
             ])
             ->add('country', EnumType::class, [
                 'class' => Country::class,

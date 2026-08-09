@@ -2,15 +2,14 @@
 
 namespace App\Entity;
 
-use App\Account\Enum\UserRole;
-use App\Account\Repository\UserRepository;
+use App\Shop\Account\Enum\UserRole;
+use App\Shop\Account\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[UniqueEntity(fields: ['email'])]
 #[ORM\HasLifecycleCallbacks]
@@ -33,7 +32,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'json')]
     private array $roles = [UserRole::Customer->value];
 
-    #[ORM\OneToMany(targetEntity: Address::class, mappedBy: 'user')]
+    #[ORM\OneToMany(targetEntity: Address::class, mappedBy: 'user', cascade: ['persist'])]
     private Collection $addresses;
 
     #[ORM\Column(type: 'boolean')]
@@ -81,6 +80,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setAddresses(Collection $addresses): void
     {
         $this->addresses = $addresses;
+    }
+
+    /**
+     * @param Address $address
+     */
+    public function addAddress(Address $address): void
+    {
+        if (!$this->addresses->contains($address)) {
+            $this->addresses->add($address);
+            $address->setUser($this);
+        }
     }
 
     /**

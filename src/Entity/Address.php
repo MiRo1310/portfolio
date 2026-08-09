@@ -2,11 +2,10 @@
 
 namespace App\Entity;
 
-use App\Account\Enum\Country;
-use App\Account\Enum\Gender;
-use App\Account\Repository\AddressRepository;
+use App\Shop\Account\Enum\Country;
+use App\Shop\Account\Enum\Gender;
+use App\Shop\Account\Repository\AddressRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\HasLifecycleCallbacks]
 #[ORM\Entity(repositoryClass: AddressRepository::class)]
@@ -51,6 +50,42 @@ class Address
 
     #[ORM\Column(type: 'enum', enumType: Country::class)]
     private Country $country;
+
+    #[ORM\Column(type: 'boolean', options: ['default' => false])]
+    private bool $defaultAddress = false;
+
+    #[ORM\Column(type: 'boolean', options: ['default' => false])]
+    private bool $defaultBillingAddress = false;
+
+
+    /**
+     * @return bool
+     */
+    public function isDefaultBillingAddress(): bool
+    {
+        return $this->defaultBillingAddress;
+    }
+
+    /**
+     * @param bool $defaultBillingAddress
+     */
+    public function setDefaultBillingAddress(bool $defaultBillingAddress): void
+    {
+        $this->defaultBillingAddress = $defaultBillingAddress;
+    }
+
+    /**
+     * @param bool $defaultAddress
+     */
+    public function setDefaultAddress(bool $defaultAddress): void
+    {
+        $this->defaultAddress = $defaultAddress;
+    }
+
+    public function isDefaultAddress(): bool
+    {
+        return $this->defaultAddress;
+    }
 
     /**
      * @return User|null

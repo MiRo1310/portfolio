@@ -2,9 +2,7 @@
 
 namespace App\Shop\ValueObject;
 
-use App\Entity\Category;
-use App\Entity\Product;
-use App\Shop\Enum\ProductSort;
+use App\Shop\Product\Enum\ProductSort;
 
 class PaginatedResult
 {

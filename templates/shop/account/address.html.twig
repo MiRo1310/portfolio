@@ -1,0 +1,12 @@
+{% extends 'shop/layout/index.html.twig' %}
+
+{% block body %}
+    <div class="grid grid-cols-12">
+        <div class="col-start-4 col-end-10">
+            {{ form_start(addressForm, {'attr': {'novalidate': 'novalidate'}}) }}
+            {{ form_widget(addressForm) }}
+            <button type="submit" class="btn btn--blue">Speichern</button>
+            {{ form_end(addressForm) }}
+        </div>
+    </div>
+{% endblock %}

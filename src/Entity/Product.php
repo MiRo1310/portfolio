@@ -1,8 +1,9 @@
 <?php
 
 namespace App\Entity;
+
 use App\Entity\ValueObject\Money;
-use App\Shop\Repository\ProductRepository;
+use App\Shop\Product\Repository\ProductRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -33,7 +34,8 @@ class Product
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'products')]
     private Collection $categories;
 
-    public function __construct(string $name, string $slug, Money $price){
+    public function __construct(string $name, string $slug, Money $price)
+    {
         $this->name = $name;
         $this->slug = $slug;
         $this->price = $price;
@@ -68,14 +70,14 @@ class Product
      */
     public function addCategory(Category $category): void
     {
-        if(!$this->categories->contains($category)){
+        if (!$this->categories->contains($category)) {
             $this->categories->add($category);
         }
     }
 
     public function removeCategory(Category $category): void
     {
-            $this->categories->removeElement($category);
+        $this->categories->removeElement($category);
     }
 
     /**
