@@ -4,6 +4,20 @@
     <div class="grid grid-cols-12">
         <div class="col-start-4 col-end-10">
             {{ form_start(addressForm, {'attr': {'novalidate': 'novalidate'}}) }}
+            {{ form_row(addressForm.gender) }}
+            {{ form_row(addressForm.prename) }}
+            {{ form_row(addressForm.name) }}
+
+            <div class="flex gap-4">
+                <div class="flex-3">{{ form_row(addressForm.street) }}</div>
+                <div class="flex-1">{{ form_row(addressForm.houseNumber) }}</div>
+            </div>
+
+            <div class="flex gap-4">
+                <div class="flex-1">{{ form_row(addressForm.postalCode) }}</div>
+                <div class="flex-3">{{ form_row(addressForm.city) }}</div>
+            </div>
+
             {{ form_widget(addressForm) }}
             <button type="submit" class="btn btn--blue">Speichern</button>
             {{ form_end(addressForm) }}
