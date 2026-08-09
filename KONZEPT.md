@@ -21,26 +21,34 @@ Code wird komplett selbst geschrieben. Dieses Dokument beschreibt nur die Strukt
 
 ## Architektur-Überblick
 
-Klassische Symfony-Schichtung, bewusst mit klarer Trennung Controller ↔ Business-Logik:
+Feature-basierte Struktur (Stand 2026-08-09): Code wird nach fachlichem Bereich gruppiert, nicht nach technischer Schicht — jeder Bereich bringt seine eigenen `Controller/`, `Repository/`, `Enum/`, `Form/`, `Service/` usw. mit, je nachdem was er tatsächlich braucht. `Entity/` und `DataFixtures/` bleiben bewusst als gemeinsame Top-Level-Ordner bestehen (Doctrine-Mapping-Pfad in `config/packages/doctrine.yaml` zeigt fest auf `src/Entity`, Fixtures betreffen ohnehin mehrere Bereiche gleichzeitig):
 
 ```
 src/
-  Entity/           Doctrine-Entities (Domänenmodell)
-  Repository/        Doctrine-Repositories (eigene Queries)
-  Service/            Business-Logik (CartService, CheckoutService, DiscountService, ...)
-  Controller/         HTTP-Controller — dünn, delegieren an Services
-  Command/            Symfony-Console-Commands (CLI-Teil)
-  EventListener|Subscriber/  Reaktion auf Domain-Events
-  Security/           Voter, Authenticator
-  Form/               Symfony Form Types
-  ValueObject/         Money, Address, ... (immutable)
-  Pricing/             Discount-Strategien
-  Enum/                OrderStatus, UserRole, DiscountType
-templates/            Twig-Views
-tests/                PHPUnit (Unit + Functional)
+  Home/             Portfolio-Startseite (unabhängig vom Shop)
+    Controller/
+
+  Account/          Benutzerkonto: Login/Registrierung, Profil, Adressen
+    Controller/     AccountController, AuthController
+    Repository/     UserRepository, AddressRepository
+    Enum/           UserRole, Country, Gender
+    Form/           RegistrationFormType, AddressFormType
+
+  Shop/             Katalog: Produkte, Kategorien, Breadcrumbs, Pagination
+    Controller/     ShopHomeController, ShopProductController, ProductDetailsController
+    Repository/     ProductRepository, CategoryRepository
+    Enum/           ProductSort
+    Extension/      CategoryExtension (Twig-Funktion shop_categories())
+    Service/        BreadcrumbService
+    ValueObject/    Breadcrumb, PaginatedResult
+
+  Entity/           Doctrine-Entities aller Bereiche (gemeinsamer Mapping-Pfad)
+  DataFixtures/     Testdaten aller Bereiche
+templates/          Twig-Views
+tests/              PHPUnit (Unit + Functional)
 ```
 
-Controller bleiben dünn und delegieren an Services — Business-Logik gehört in `Service/`, nicht in den Controller. Das ist selbst der wichtigste OOP-Lerneffekt des ganzen Projekts: Verantwortlichkeiten sauber trennen.
+Neue fachliche Bereiche (Cart, Checkout, Coupon, Admin, ...) bekommen ab Phase 4 jeweils einen eigenen Top-Level-Ordner nach demselben Muster (`Controller/`, `Service/`, `Enum/`, ... innerhalb des Bereichs), sobald sie in Angriff genommen werden — siehe [[TODO.md]]. Controller bleiben dabei dünn und delegieren an Services — Business-Logik gehört in `Service/`, nicht in den Controller. Das ist selbst der wichtigste OOP-Lerneffekt des ganzen Projekts: Verantwortlichkeiten sauber trennen.
 
 ## Domänenmodell (Kern-Entities)
 

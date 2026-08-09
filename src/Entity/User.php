@@ -2,8 +2,8 @@
 
 namespace App\Entity;
 
-use App\Enum\UserRole;
-use App\Repository\UserRepository;
+use App\Account\Enum\UserRole;
+use App\Account\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;

@@ -2,9 +2,9 @@
 
 namespace App\Entity;
 
-use App\Enum\Country;
-use App\Enum\Gender;
-use App\Repository\AddressRepository;
+use App\Account\Enum\Country;
+use App\Account\Enum\Gender;
+use App\Account\Repository\AddressRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
