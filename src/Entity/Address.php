@@ -198,7 +198,7 @@ class Address
      */
     public function setGender(?Gender $gender): void
     {
-        $this->gender = $gender ?? Gender::Other;
+        $this->gender = $gender ?? Gender::None;
     }
 
     /**
