@@ -4,7 +4,19 @@
     <div class="grid grid-cols-12">
         <div class="col-start-4 col-end-10">
             {{ form_start(addressForm, {'attr': {'novalidate': 'novalidate'}}) }}
-            {{ form_row(addressForm.gender) }}
+            <div class="mb-4">
+                <label class="form-label">{{ addressForm.gender.vars.label }}</label>
+                <div class="flex gap-2">
+                    {% for child in addressForm.gender %}
+                        <label
+                            class="px-4 py-2 border border-gray-400 rounded cursor-pointer has-checked:bg-blue-600 has-checked:text-white ">
+                            {{ form_widget(child, {'attr': {'class': 'sr-only'}}) }}
+                            {{ child.vars.label }}
+                        </label>
+                    {% endfor %}
+                </div>
+                {{ form_errors(addressForm.gender) }}
+            </div>
             {{ form_row(addressForm.prename) }}
             {{ form_row(addressForm.name) }}
 

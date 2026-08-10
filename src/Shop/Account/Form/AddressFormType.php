@@ -21,10 +21,8 @@ class AddressFormType extends AbstractType
         $builder
             ->add('gender', EnumType::class, [
                 'class' => Gender::class,
-                'required' => false,
-                'data' => Gender::Other,
-                'attr' => ['class' => 'form-control select'],
-                'label_attr' => ['class' => 'form-label mt-4'],
+                'expanded' => true,
+                'required' => true,
                 'label' => 'Geschlecht',
             ])
             ->add('prename', TextType::class, [
