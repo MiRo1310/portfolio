@@ -1,0 +1,10 @@
+{% extends 'shop/layout/index.html.twig' %}
+
+{% block body %}
+
+    <p>Logindaten ändern</p>
+
+    {{ form(emailForm, {'attr': {'novalidate': 'novalidate'}}) }}
+    {{ form(passwordForm, {'attr': {'novalidate': 'novalidate'}}) }}
+
+{% endblock %}

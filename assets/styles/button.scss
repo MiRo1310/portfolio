@@ -1,5 +1,5 @@
 .btn {
-    @apply px-2 py-1 rounded-md text-base cursor-pointer text-white;
+    @apply inline-block px-2 py-1 rounded-md text-base cursor-pointer text-white;
 
     &--blue {
         @apply bg-blue-800;

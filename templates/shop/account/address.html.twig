@@ -2,7 +2,7 @@
 
 {% block body %}
     <div class="grid grid-cols-12">
-        <div class="col-start-4 col-end-10">
+        <div class="col-start-5 col-end-9">
             {{ form_start(addressForm, {'attr': {'novalidate': 'novalidate'}}) }}
             <div class="mb-4">
                 <label class="form-label">{{ addressForm.gender.vars.label }}</label>
@@ -31,7 +31,8 @@
             </div>
 
             {{ form_widget(addressForm) }}
-            <button type="submit" class="btn btn--blue">Speichern</button>
+            <button class="btn btn--blue mr-2">Speichern</button>
+            <a href="{{ path('shop_account_addresses') }}" class="btn btn--blue">Zurück</a>
             {{ form_end(addressForm) }}
         </div>
     </div>
