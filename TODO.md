@@ -49,7 +49,7 @@ Details/Hintergrund siehe [[KONZEPT.md]]. Reihenfolge ist als Empfehlung gedacht
 - [x] `Entity\User` (Symfony Security), `Enum\UserRole`
 - [x] Registrierung + Login (Symfony Security Component, Passwort-Hashing)
 - [x] `Entity\Address` für Lieferadressen (Entity, Repository, Formular inkl. Validierung)
-- [ ] Profilseite (aktuell in Arbeit: `AccountController`/`account.html.twig` stehen als Platzhalter, noch ohne echten Inhalt zum Anzeigen/Ändern der User-Daten)
+- [x] Profilseite (Anzeigen/Ändern von E-Mail & Passwort über `AccountController`, Event-Dispatching bei Passwort-Änderung)
 - [ ] Rollenbasierte Zugriffssteuerung (Kunde vs. Admin) testen
 - [ ] `remember_me` konfigurieren ("Angemeldet bleiben"-Checkbox beim Login, eigenes signiertes Cookie unabhängig von der PHP-Session)
 

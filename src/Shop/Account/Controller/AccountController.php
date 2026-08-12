@@ -9,11 +9,11 @@ use App\Shop\Account\Form\AddressFormType;
 use App\Shop\Account\Form\EmailFormType;
 use App\Shop\Account\Form\PasswordFormType;
 use App\Shop\Account\Repository\AddressRepository;
+use App\Shop\Service\UserService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Webmozart\Assert\Assert;
 
@@ -21,9 +21,10 @@ use Webmozart\Assert\Assert;
 class AccountController extends AbstractController
 {
     public function __construct(
-        private readonly AddressRepository           $addressRepository,
-        private readonly EntityManagerInterface      $entityManager,
-        private readonly UserPasswordHasherInterface $passwordHasher)
+        private readonly AddressRepository      $addressRepository,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly UserService            $userService
+    )
     {
     }
 
@@ -67,8 +68,9 @@ class AccountController extends AbstractController
         }
 
         if ($passwordForm->isSubmitted() && $passwordForm->isValid()) {
-            $user->setHashedPassword($this->passwordHasher->hashPassword($user, $passwordForm->get('plainPassword')->getData()));
-            $this->entityManager->flush();
+
+            $this->userService->updatePassword($user, $passwordForm->get('plainPassword')->getData());
+
             return $this->redirectToRoute('shop_account');
         }
         return $this->render('shop/account/account_data.twig', [
