@@ -4,13 +4,13 @@ namespace App\DataFixtures;
 
 use App\Entity\User;
 use App\Shop\Account\Enum\UserRole;
+use App\Shop\Service\UserService;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserFixtures extends Fixture
 {
-    public function __construct(private readonly UserPasswordHasherInterface $passwordHasher)
+    public function __construct(private readonly UserService $userService)
     {
     }
 
@@ -23,8 +23,8 @@ class UserFixtures extends Fixture
 
         foreach ($usersData as $data) {
             $user = new User($data['email']);
-            $hashedPassword = $this->passwordHasher->hashPassword($user, $data['password']);
-            $user->setHashedPassword($hashedPassword);
+            $this->userService->setPassword($user, $data['password'], false);
+
             $user->setRoles($data['roles']);
             $manager->persist($user);
         }

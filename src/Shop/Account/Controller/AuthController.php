@@ -7,12 +7,12 @@ namespace App\Shop\Account\Controller;
 use App\Entity\Address;
 use App\Entity\User;
 use App\Shop\Account\Form\RegistrationFormType;
+use App\Shop\Service\UserService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Webmozart\Assert\Assert;
@@ -21,9 +21,9 @@ use Webmozart\Assert\Assert;
 class AuthController extends AbstractController
 {
     public function __construct(
-        private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly EntityManagerInterface      $entityManager,
         private readonly Security                    $security,
+        private readonly UserService                 $userService
     )
     {
     }
@@ -63,7 +63,8 @@ class AuthController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $user->setHashedPassword($this->passwordHasher->hashPassword($user, $form->get('plainPassword')->getData()));
+            $this->userService->setPassword($user, $form->get('plainPassword')->getData(), false);
+
             $user->setRoles(['ROLE_USER']);
             $user->setEmail($form->getData()->getEmail());
 
