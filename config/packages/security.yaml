@@ -25,6 +25,7 @@ security:
             logout:
                 path: app_logout
                 target: shop_home
+            access_denied_url: shop_home
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -34,7 +35,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/shop/account, roles: ROLE_USER }
 
 when@test:
