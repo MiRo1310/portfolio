@@ -50,8 +50,8 @@ Details/Hintergrund siehe [[KONZEPT.md]]. Reihenfolge ist als Empfehlung gedacht
 - [x] Registrierung + Login (Symfony Security Component, Passwort-Hashing)
 - [x] `Entity\Address` für Lieferadressen (Entity, Repository, Formular inkl. Validierung)
 - [x] Profilseite (Anzeigen/Ändern von E-Mail & Passwort über `AccountController`, Event-Dispatching bei Passwort-Änderung)
-- [ ] Rollenbasierte Zugriffssteuerung (Kunde vs. Admin) testen
-- [ ] `remember_me` konfigurieren ("Angemeldet bleiben"-Checkbox beim Login, eigenes signiertes Cookie unabhängig von der PHP-Session)
+- [x] Rollenbasierte Zugriffssteuerung (Kunde vs. Admin) testen
+- [x] `remember_me` konfigurieren ("Angemeldet bleiben"-Checkbox beim Login, eigenes signiertes Cookie unabhängig von der PHP-Session)
 
 **Lernfokus:** Security Component, Value Objects vs. Entities, Autorisierung.
 
