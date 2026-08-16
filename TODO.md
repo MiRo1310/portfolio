@@ -76,6 +76,8 @@ Details/Hintergrund siehe [[KONZEPT.md]]. Reihenfolge ist als Empfehlung gedacht
 
 ## Phase 6 — Checkout & Bestellungen
 
+- [ ] Steuer/USt. berücksichtigen: `Product::price` gilt bis dahin als **Nettopreis** (bewusste Vorentscheidung); `taxRate` kommt später pro Produkt dazu (nicht global, unterschiedliche Sätze möglich) und wird dann auf `CartItem`-Ebene draufgeschlagen (nicht auf `Money`/`Product` selbst). Bei Ausweitung auf Business-Customer zusätzlich Reverse-Charge (USt-IdNr., keine USt. bei B2B-EU-Ausland) und Netto-statt-Brutto-Anzeige für Geschäftskunden — braucht vorher eine Unterscheidung Privat-/Geschäftskunde auf `User` (aktuell nur `UserRole::Customer`/`Admin`)
+- [ ] Multi-Currency: `Product::price`/`Money::currency` bleibt bewusst die Basiswährung des Angebots (Verkäufer-Perspektive), das ändert sich auch bei Multi-Currency nicht. Zusätzlich käme eine **bevorzugte Kunden-/Anzeigewährung** dazu (Feld auf `User`, für Gäste Session) sowie ein `CurrencyConverter`/`ExchangeRateProvider`-Service, den `CartService`/`Cart` nutzt, um `Product::price` in die Kundenwährung umzurechnen (Wechselkurs-Quelle, Aktualisierungsintervall, Rundungsregeln noch offen)
 - [ ] `Enum\OrderStatus` (z. B. Created, Paid, Shipped, Completed, Cancelled)
 - [ ] Zustandsübergänge kapseln (State-artig: nur erlaubte Übergänge zulassen, sonst Exception)
 - [ ] `Service\CheckoutService` / Factory: Cart → Order (inkl. Adress-Snapshot, Rabatt übernehmen)
