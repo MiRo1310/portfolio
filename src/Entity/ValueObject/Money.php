@@ -10,9 +10,9 @@ readonly class  Money
 {
     public function __construct(
         #[ORM\Column(type: 'integer')]
-        private int    $amount,
-        #[ORM\Column(length: 3)]
-        private string $currency)
+        private int      $amount,
+        #[ORM\Column(length: 3, enumType: Currency::class)]
+        private Currency $currency)
     {
     }
 
@@ -21,7 +21,7 @@ readonly class  Money
         return $this->amount;
     }
 
-    public function getCurrency(): string
+    public function getCurrency(): Currency
     {
         return $this->currency;
     }
@@ -49,7 +49,7 @@ readonly class  Money
     public function __toString(): string
     {
         $formatedAmount = number_format($this->amount / 100, 2, ',', '.');
-        return $formatedAmount . ' ' . $this->currency;
+        return $formatedAmount . ' ' . $this->currency->value;
     }
 
     private static function negateAmount(Money $others): Money
@@ -57,12 +57,12 @@ readonly class  Money
         return new Money(-$others->amount, $others->currency);
     }
 
-    public function multiply(int $quantity): int
+    public function multiply(int $quantity): Money
     {
         if ($quantity <= 0) {
-            throw new InvalidArgumentException("Invalid quantity. Quantity should be greater than zero, received: %d", $quantity);
+            throw new InvalidArgumentException(sprintf("Invalid quantity. Quantity should be greater than zero, received: %d", $quantity));
         }
 
-        return $this->amount * $quantity;
+        return new Money($this->amount * $quantity, $this->currency);
     }
 }

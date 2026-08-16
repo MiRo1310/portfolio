@@ -3,22 +3,21 @@
 namespace App\Shop\Cart;
 
 use App\Entity\Product;
+use App\Entity\ValueObject\Money;
+use App\Exception\InvalidMaxPurchaseException;
 use App\Exception\InvalidMinMaxPurchaseException;
+use App\Exception\InvalidMinPurchaseException;
 use App\Exception\InvalidQuantityException;
 
 class CartItem
 {
-    public const MAX_QUANTITY = 50;
-    public const MIN_QUANTITY = 1;
-
     private int $quantity;
 
 
     public function __construct(
-        private Product $product,
-        int             $quantity,
-        private ?int    $minPurchase = self::MIN_QUANTITY,
-        private ?int    $maxPurchase = self::MAX_QUANTITY)
+        private readonly Product $product,
+        int                      $quantity,
+    )
     {
         $this->setQuantity($quantity);
     }
@@ -51,17 +50,18 @@ class CartItem
         $min = max($quantity, $this->getMinPurchase());
         $max = min($this->getMaxPurchase(), $min);
 
+        if ($quantity < $min) {
+            throw new InvalidMinPurchaseException($this->product, $this->getMinPurchase());
+        }
+        if ($quantity > $max) {
+            throw new InvalidMaxPurchaseException($this->product, $this->getMaxPurchase());
+        }
+
         if ($this->getMinPurchase() > $this->getMaxPurchase()) {
             throw new InvalidMinMaxPurchaseException($this->product, $this->getMinPurchase(), $this->getMaxPurchase());
         }
 
-        if ($quantity < $min) {
-
-            $this->quantity = $min;
-            return;
-        }
-
-        $this->quantity = $max;
+        $this->quantity = $quantity;
     }
 
     /**
@@ -69,16 +69,7 @@ class CartItem
      */
     public function getMaxPurchase(): int
     {
-        return min($this->maxPurchase ?? self::MAX_QUANTITY, self::MAX_QUANTITY);
-    }
-
-    /**
-     * @param int $maxPurchase
-     */
-    public function setMaxPurchase(int $maxPurchase): void
-    {
-        $this->maxPurchase = $maxPurchase;
-        $this->setQuantity($this->quantity);
+        return $this->getProduct()->getMaxPurchase();
     }
 
     /**
@@ -86,15 +77,12 @@ class CartItem
      */
     public function getMinPurchase(): int
     {
-        return max(self::MIN_QUANTITY, $this->minPurchase ?? self::MIN_QUANTITY);
+        return $this->getProduct()->getMinPurchase();
     }
 
-    /**
-     * @param int $minPurchase
-     */
-    public function setMinPurchase(int $minPurchase): void
+    public function getLineTotal(): Money
     {
-        $this->minPurchase = $minPurchase;
-        $this->setQuantity($this->quantity);
+        return $this->getProduct()->getPrice()->multiply($this->quantity);
     }
+
 }
