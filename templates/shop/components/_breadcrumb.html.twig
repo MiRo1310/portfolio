@@ -1,18 +1,18 @@
 {% set breadcrumbs = breadcrumbs ?? [] %}
 
 <div class="text-xs mb-4">
-{% for breadcrumb in breadcrumbs %}
-    {% if breadcrumb.url != null %}
-      {%   if(breadcrumb.url === 'shop_home') %}
-        <a href="{{ path('shop_home') }}">{{ breadcrumb.name }}</a>
-      {% else %}
-    <a href="{{ path('shop_listing', {path: breadcrumb.url}) }}">{{ breadcrumb.name }}</a>
+    {% for breadcrumb in breadcrumbs %}
+        {% if breadcrumb.url != null %}
+            {% if(breadcrumb.url === 'shop_home') %}
+                <a href="{{ path('shop_home') }}">{{ breadcrumb.name }}</a>
+            {% else %}
+                <a href="{{ path('shop_distributor', {path: breadcrumb.url}) }}">{{ breadcrumb.name }}</a>
+            {% endif %}
+        {% else %}
+            <span>{{ breadcrumb.name }}</span>
         {% endif %}
-    {% else %}
-        <span>{{ breadcrumb.name }}</span>
-    {% endif %}
-    {% if not loop.last %}
-        ->
-    {% endif %}
-{% endfor %}
+        {% if not loop.last %}
+            ->
+        {% endif %}
+    {% endfor %}
 </div>

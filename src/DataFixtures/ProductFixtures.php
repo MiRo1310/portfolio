@@ -53,6 +53,8 @@ class ProductFixtures extends Fixture implements DependentFixtureInterface
                 (string)$slugger->slug($data['name'])->lower(),
                 new Money($data['price'], Currency::EUR)
             );
+            $product->setMinPurchase(1);
+            $product->setMaxPurchase(50);
             if (($data['stock'] ?? null) !== null) {
                 $product->setStock($data['stock']);
             }
