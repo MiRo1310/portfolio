@@ -1,6 +1,6 @@
 {% for category in categories %}
-    <a class="ml-2" href="{{ path('shop_listing', {path: category.path}) }}">{{ category.name }}</a>
-{% if category.children|length %}
-    {%  include 'shop/product/_category.html.twig' with {'categories' : category.children } %}
-        {% endif %}
+    <a class="ml-2" href="{{ path('shop_distributor', {path: category.path}) }}">{{ category.name }}</a>
+    {% if category.children|length %}
+        {% include 'shop/product/_category.html.twig' with {'categories' : category.children } %}
+    {% endif %}
 {% endfor %}

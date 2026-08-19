@@ -2,6 +2,7 @@
 
 namespace App\Shop\Product\Controller;
 
+use App\Entity\Product;
 use App\Shop\Category\Repository\CategoryRepository;
 use App\Shop\Category\Service\BreadcrumbService;
 use App\Shop\Product\Enum\ProductSort;
@@ -16,7 +17,6 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/shop', name: 'shop', priority: 100)]
 class ShopProductController extends AbstractController
 {
-    private int $initialItemsPerPage = 10;
 
     public function __construct(
         private readonly ProductRepository  $productRepository,
@@ -26,9 +26,22 @@ class ShopProductController extends AbstractController
     {
     }
 
-    #[Route('/{path}', name: '_listing', requirements: ['path' => '.+'])]
-    public function getProductList(Request $request, string $path): Response
+    #[Route('/{path}', name: '_distributor', requirements: ['path' => '.+'])]
+    public function pathDistributor(Request $request, string $path): Response
     {
+        $product = $this->productRepository->findBySlug($path);
+
+        if ($product) {
+            return $this->productShow($product);
+        }
+
+        return $this->getProductList($request, $path);
+
+    }
+
+    private function getProductList(Request $request, string $path): Response
+    {
+
         $page = $request->query->getInt('page', 1);
         $correctedPage = $page;
         $perPage = $request->query->getInt('perPage', 10);
@@ -42,7 +55,7 @@ class ShopProductController extends AbstractController
         }
 
         if ($perPage !== $normalizedPerPage || $page !== $correctedPage) {
-            return $this->redirectToRoute('shop_listing', [
+            return $this->redirectToRoute('shop_distributor', [
                 'path' => $path,
                 'page' => $correctedPage,
                 'perPage' => $normalizedPerPage,
@@ -62,7 +75,7 @@ class ShopProductController extends AbstractController
 
         $renderData = [
             'result' => $result,
-            'route' => 'shop_listing',
+            'route' => 'shop_distributor',
             'routeParams' => ['path' => $category->getSlug(), 'id' => 'shopListing'],
             'sortOptions' => ProductSort::cases(),
         ];
@@ -74,6 +87,15 @@ class ShopProductController extends AbstractController
         return $this->render('shop/product/listing.html.twig', [
             ...$renderData,
             'breadcrumbs' => $breadcrumbs]);
+    }
+
+
+    private function productShow(Product $product): Response
+    {
+
+        $breadcrumbs = $this->breadcrumbService->build($product);
+
+        return $this->render('shop/product/productShow.html.twig', ['product' => $product, 'breadcrumbs' => $breadcrumbs]);
     }
 
     private function normalizePerPage(int $requested): int
