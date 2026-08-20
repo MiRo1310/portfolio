@@ -3,6 +3,7 @@
 namespace App\Shop\Product\Repository;
 
 use App\Entity\Product;
+use App\Interface\Specification;
 use App\Shop\Product\Enum\ProductSort;
 use App\Shop\ValueObject\PaginatedResult;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -17,6 +18,20 @@ class ProductRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Product::class);
+    }
+
+    public function findBySpecification(Specification $specification): array
+    {
+        $queryBuilder = $this->createQueryBuilder($specification->getAlias());
+        $queryBuilder = $specification->buildQueryBuilder($queryBuilder);
+        return $queryBuilder->getQuery()->getResult();
+    }
+
+    public function findOneBySpecification(Specification $specification): array
+    {
+        $queryBuilder = $this->createQueryBuilder($specification->getAlias());
+        $queryBuilder = $specification->buildQueryBuilder($queryBuilder);
+        return $queryBuilder->getQuery()->getOneOrNullResult();
     }
 
     private function createActiveQueryBuilder(): QueryBuilder
