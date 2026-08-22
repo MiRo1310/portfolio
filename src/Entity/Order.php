@@ -13,6 +13,7 @@ use Exception;
 
 #[ORM\HasLifecycleCallbacks]
 #[ORM\Entity(repositoryClass: OrderRepository::class)]
+#[ORM\Table(name: 'orders')]
 class Order
 {
     use Timestampable;
@@ -31,7 +32,7 @@ class Order
     #[ORM\Column(type: 'enum', enumType: OrderStatus::class)]
     private OrderStatus $status = OrderStatus::CART;
 
-    #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'order')]
+    #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'order', cascade: ['persist'])]
     private Collection $orderItems;
 
     public function __construct()

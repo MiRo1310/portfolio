@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Webmozart\Assert\Assert;
 
 #[Route('/shop', name: 'shop', priority: 100)]
 class ShopProductController extends AbstractController
@@ -30,9 +31,10 @@ class ShopProductController extends AbstractController
     #[Route('/{path}', name: '_distributor', requirements: ['path' => '.+'])]
     public function pathDistributor(Request $request, string $path): Response
     {
-        $product = $this->productRepository->findBySpecification(new ProductBySlugSpecification($path));
+        $product = $this->productRepository->findOneBySpecification(new ProductBySlugSpecification($path));
 
         if ($product) {
+            Assert::isInstanceOf($product, Product::class);
             return $this->productShow($product);
         }
 

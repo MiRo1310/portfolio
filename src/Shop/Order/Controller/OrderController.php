@@ -34,7 +34,7 @@ class OrderController extends AbstractController
     {
     }
 
-    #[Route('/add', name: '_add_cart')]
+    #[Route('/add_to_cart', name: '_add_cart', priority: 110)]
     public function addCartItem(Request $request): JsonResponse
     {
         $id = $request->request->get("id");
