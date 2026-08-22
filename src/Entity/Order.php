@@ -4,8 +4,8 @@ namespace App\Entity;
 
 use App\Entity\ValueObject\Currency;
 use App\Entity\ValueObject\Money;
+use App\Repository\Order\OrderRepository;
 use App\Shop\Order\Enum\OrderStatus;
-use App\Shop\Order\Repository\OrderRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;

@@ -2,9 +2,9 @@
 
 namespace App\Entity;
 
+use App\Repository\Account\AddressRepository;
 use App\Shop\Account\Enum\Country;
 use App\Shop\Account\Enum\Gender;
-use App\Shop\Account\Repository\AddressRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\HasLifecycleCallbacks]

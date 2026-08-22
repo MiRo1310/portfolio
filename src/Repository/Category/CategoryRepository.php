@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Shop\Category\Repository;
+namespace App\Repository\Category;
 
 use App\Entity\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;

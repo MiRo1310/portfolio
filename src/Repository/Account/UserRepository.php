@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Shop\Account\Repository;
+namespace App\Repository\Account;
 
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;

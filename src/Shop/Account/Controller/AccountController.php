@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Shop\Account\Controller;
 
 use App\Entity\User;
+use App\Repository\Account\AddressRepository;
 use App\Shop\Account\Form\AddressFormType;
 use App\Shop\Account\Form\EmailFormType;
 use App\Shop\Account\Form\PasswordFormType;
-use App\Shop\Account\Repository\AddressRepository;
 use App\Shop\Service\UserService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
