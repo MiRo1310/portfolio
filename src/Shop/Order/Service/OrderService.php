@@ -1,25 +1,25 @@
 <?php
 
-namespace App\Shop\Cart\Service;
+namespace App\Shop\Order\Service;
 
+use App\Entity\Order;
+use App\Entity\OrderItem;
 use App\Exception\CartMaxFilledException;
 use App\Exception\InvalidMaxPurchaseException;
 use App\Exception\InvalidMinPurchaseException;
 use App\Exception\InvalidQuantityException;
 use App\Exception\OutOfStockException;
-use App\Shop\Cart\Cart;
-use App\Shop\Cart\CartItem;
 use Exception;
 
-class CartService
+class OrderService
 {
     private const MAX_ITEMS_PER_CART = 30;
 
     /**
-     * @param CartItem[] $items
+     * @param OrderItem[] $items
      * @throws Exception
      */
-    public function addItems(Cart $cart, array $items): void
+    public function addItems(Order $cart, array $items): void
     {
         foreach ($items as $item) {
             $this->addItem($cart, $item);
@@ -27,11 +27,11 @@ class CartService
     }
 
     /**
-     * @param Cart $cart
-     * @param CartItem $cartItem
+     * @param Order $cart
+     * @param OrderItem $cartItem
      * @throws Exception
      */
-    public function addItem(Cart $cart, CartItem $cartItem): void
+    public function addItem(Order $cart, OrderItem $cartItem): void
     {
         if ($cart->hasItem($cartItem)) {
             $this->mergeCartItem($cart, $cartItem);
@@ -43,13 +43,13 @@ class CartService
         };
 
         $this->assertValidQuantity($cartItem, $cartItem->getQuantity());
-        $cart->addItem($cartItem);
+        $cart->addOrderItem($cartItem);
     }
 
     /**
      * @throws Exception
      */
-    public function mergeCartItem(Cart $card, CartItem $cartItem): void
+    public function mergeCartItem(Order $card, OrderItem $cartItem): void
     {
         $item = $card->getItem($cartItem->getProduct()->getId());
         if (!$item) {
@@ -63,11 +63,11 @@ class CartService
     }
 
     /**
-     * @param CartItem $cartItem
+     * @param OrderItem $cartItem
      * @param int $quantity
      * @return void
      */
-    private function assertValidQuantity(CartItem $cartItem, int $quantity): void
+    private function assertValidQuantity(OrderItem $cartItem, int $quantity): void
     {
 
         if ($quantity <= 0) {
@@ -87,8 +87,8 @@ class CartService
         }
     }
 
-    private function isMaxFilled(Cart $cart): bool
+    private function isMaxFilled(Order $cart): bool
     {
-        return count($cart->getItems()) >= self::MAX_ITEMS_PER_CART;
+        return count($cart->getOrderItems()) >= self::MAX_ITEMS_PER_CART;
     }
 }

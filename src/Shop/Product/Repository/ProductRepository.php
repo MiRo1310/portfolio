@@ -27,7 +27,7 @@ class ProductRepository extends ServiceEntityRepository
         return $queryBuilder->getQuery()->getResult();
     }
 
-    public function findOneBySpecification(Specification $specification): array
+    public function findOneBySpecification(Specification $specification): ?Product
     {
         $queryBuilder = $this->createQueryBuilder($specification->getAlias());
         $queryBuilder = $specification->buildQueryBuilder($queryBuilder);
@@ -80,21 +80,4 @@ class ProductRepository extends ServiceEntityRepository
 
         return new PaginatedResult($items, $page, $perPage, $totalCount, $sort);
     }
-
-    public function findBySlug(string $slug): ?Product
-    {
-        return $this->createQueryBuilder('p')
-            ->where('p.slug = :slug')
-            ->setParameter('slug', $slug)
-            ->getQuery()
-            ->getOneOrNullResult();
-    }
-
-    public function findActive(): array
-    {
-        return $this->createActiveQueryBuilder()
-            ->getQuery()
-            ->getResult();
-    }
-
 }

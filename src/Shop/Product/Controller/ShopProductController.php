@@ -6,6 +6,7 @@ use App\Entity\Product;
 use App\Shop\Category\Repository\CategoryRepository;
 use App\Shop\Category\Service\BreadcrumbService;
 use App\Shop\Product\Enum\ProductSort;
+use App\Shop\Product\Repository\ProductBySlugSpecification;
 use App\Shop\Product\Repository\ProductRepository;
 use App\Shop\ValueObject\PaginatedResult;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,7 +30,7 @@ class ShopProductController extends AbstractController
     #[Route('/{path}', name: '_distributor', requirements: ['path' => '.+'])]
     public function pathDistributor(Request $request, string $path): Response
     {
-        $product = $this->productRepository->findBySlug($path);
+        $product = $this->productRepository->findBySpecification(new ProductBySlugSpecification($path));
 
         if ($product) {
             return $this->productShow($product);

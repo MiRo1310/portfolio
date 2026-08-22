@@ -2,39 +2,39 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\phpUnit\cart;
+namespace App\Tests\phpUnit\order;
 
+use App\Entity\OrderItem;
 use App\Entity\Product;
 use App\Entity\ValueObject\Currency;
 use App\Entity\ValueObject\Money;
 use App\Exception\InvalidMinMaxPurchaseException;
 use App\Exception\InvalidQuantityException;
-use App\Shop\Cart\CartItem;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 
-class CartItemTest extends KernelTestCase
+class OrderItemTest extends KernelTestCase
 {
 
     public function test_expect_exception_with_zero_quantity(): void
     {
         $this->expectException(InvalidQuantityException::class);
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        new CartItem($product, 0);
+        new OrderItem($product, 0);
     }
 
     public function test_expect_exception_with_negative_quantity(): void
     {
         $this->expectException(InvalidQuantityException::class);
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        new CartItem($product, -10);
+        new OrderItem($product, -10);
     }
 
     public function test_expect_exception_when_min_purchase_greater_than_max_purchase(): void
     {
         $this->expectException(InvalidMinMaxPurchaseException::class);
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        new CartItem($product, 10);
+        new OrderItem($product, 10);
         $product->setMinPurchase(12);
         $product->setMaxPurchase(11);
     }
@@ -42,7 +42,7 @@ class CartItemTest extends KernelTestCase
     public function test_expect_correct_default_max_purchase(): void
     {
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        $cartItem = new CartItem($product, 9);
+        $cartItem = new OrderItem($product, 9);
         $product->setMinPurchase(5);
         $product->setMaxPurchase(1000);
 
@@ -53,14 +53,14 @@ class CartItemTest extends KernelTestCase
     {
         $this->expectException(InvalidMinMaxPurchaseException::class);
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        new CartItem($product, 9);
+        new OrderItem($product, 9);
         $product->setMinPurchase(-1);
     }
 
     public function test_expect_correct_default_min_purchase_unset(): void
     {
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        $cartItem = new CartItem($product, 9);
+        $cartItem = new OrderItem($product, 9);
 
         static::assertSame(Product::MIN_PURCHASE, $cartItem->getMinPurchase());
     }
@@ -68,7 +68,7 @@ class CartItemTest extends KernelTestCase
     public function test_expect_correct_default_max_purchase_unset(): void
     {
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        $cartItem = new CartItem($product, 9);
+        $cartItem = new OrderItem($product, 9);
 
         static::assertSame(Product::MAX_PURCHASE, $cartItem->getMaxPurchase());
     }
@@ -77,7 +77,7 @@ class CartItemTest extends KernelTestCase
     {
         $this->expectException(InvalidMinMaxPurchaseException::class);
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        new CartItem($product, 9);
+        new OrderItem($product, 9);
         $product->setMinPurchase(500);
     }
 
@@ -85,14 +85,14 @@ class CartItemTest extends KernelTestCase
     {
         $this->expectException(InvalidMinMaxPurchaseException::class);
         $product = new Product("Test", "test", new Money(100, Currency::EUR));
-        new CartItem($product, 9);
+        new OrderItem($product, 9);
         $product->setMaxPurchase(-50);
     }
 
     public function test_expect_correct_line_total(): void
     {
         $product = new Product("Test", "test", new Money(100, Currency::USD));
-        $cartItem = new CartItem($product, 9);
+        $cartItem = new OrderItem($product, 9);
         static::assertSame(900, $cartItem->getLineTotal()->getAmount());
         static::assertSame(Currency::USD, $cartItem->getLineTotal()->getCurrency());
     }

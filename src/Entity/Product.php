@@ -4,7 +4,6 @@ namespace App\Entity;
 
 use App\Entity\ValueObject\Money;
 use App\Exception\InvalidMinMaxPurchaseException;
-use App\Exception\InvalidMinPurchaseException;
 use App\Shop\Product\Repository\ProductRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -200,7 +199,7 @@ class Product
 
     private function validateMinMaxPurchase(int $min, int $max): void
     {
-        if ($min <= 0 || $max <= 0|| $min > $max) {
+        if ($min <= 0 || $max <= 0 || $min > $max) {
             throw new InvalidMinMaxPurchaseException($this, $min, $max);
         }
 
