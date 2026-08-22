@@ -55,7 +55,7 @@ Encore
 
     // configure Babel
     .configureBabel((config) => {
-        config.plugins.push(['polyfill-corejs3', { method: 'usage-global', version: '3.49' }]);
+        config.plugins.push(['polyfill-corejs3', {method: 'usage-global', version: '3.49'}]);
     })
 
     // enables Sass/SCSS support
@@ -68,17 +68,18 @@ Encore
     .enableTypeScriptLoader((tsConfig) => {
         tsConfig.configFile = 'tsconfig.json'
     })
+    .enableVueLoader()
     .enableForkedTypeScriptTypesChecking()
 
-    // uncomment if you use React
-    //.enableReactPreset()
+// uncomment if you use React
+//.enableReactPreset()
 
-    // uncomment to get integrity="..." attributes on your script & link tags
-    // requires WebpackEncoreBundle 1.4 or higher
-    //.enableIntegrityHashes(Encore.isProduction())
+// uncomment to get integrity="..." attributes on your script & link tags
+// requires WebpackEncoreBundle 1.4 or higher
+//.enableIntegrityHashes(Encore.isProduction())
 
-    // uncomment if you're having problems with a jQuery plugin
-    //.autoProvidejQuery()
+// uncomment if you're having problems with a jQuery plugin
+//.autoProvidejQuery()
 ;
 
 export default await Encore.getWebpackConfig();
