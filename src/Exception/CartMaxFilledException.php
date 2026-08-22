@@ -2,21 +2,22 @@
 
 namespace App\Exception;
 
-use App\Shop\Cart\Cart;
+
+use App\Entity\Order;
 
 class CartMaxFilledException extends \DomainException
 {
     public function __construct(
-        private readonly Cart $cart,
+        private readonly Order $cart,
     )
     {
         parent::__construct("Cart is full");
     }
 
     /**
-     * @return Cart
+     * @return Order
      */
-    public function getCart(): Cart
+    public function getCart(): Order
     {
         return $this->cart;
     }
