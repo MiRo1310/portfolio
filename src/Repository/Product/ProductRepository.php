@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Shop\Product\Repository;
+namespace App\Repository\Product;
 
 use App\Entity\Product;
-use App\Interface\Specification;
+use App\Repository\SpecificationRepository;
 use App\Shop\Product\Enum\ProductSort;
 use App\Shop\ValueObject\PaginatedResult;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -13,25 +13,11 @@ use Doctrine\Persistence\ManagerRegistry;
 /**
  * @extends ServiceEntityRepository<Product>
  */
-class ProductRepository extends ServiceEntityRepository
+class ProductRepository extends SpecificationRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Product::class);
-    }
-
-    public function findBySpecification(Specification $specification): array
-    {
-        $queryBuilder = $this->createQueryBuilder($specification->getAlias());
-        $queryBuilder = $specification->buildQueryBuilder($queryBuilder);
-        return $queryBuilder->getQuery()->getResult();
-    }
-
-    public function findOneBySpecification(Specification $specification): ?Product
-    {
-        $queryBuilder = $this->createQueryBuilder($specification->getAlias());
-        $queryBuilder = $specification->buildQueryBuilder($queryBuilder);
-        return $queryBuilder->getQuery()->getOneOrNullResult();
     }
 
     private function createActiveQueryBuilder(): QueryBuilder

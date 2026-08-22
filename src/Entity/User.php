@@ -2,8 +2,8 @@
 
 namespace App\Entity;
 
+use App\Repository\Account\UserRepository;
 use App\Shop\Account\Enum\UserRole;
-use App\Shop\Account\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;

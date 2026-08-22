@@ -7,7 +7,7 @@ use App\Exception\InvalidMaxPurchaseException;
 use App\Exception\InvalidMinMaxPurchaseException;
 use App\Exception\InvalidMinPurchaseException;
 use App\Exception\InvalidQuantityException;
-use App\Shop\Order\Repository\OrderRepository;
+use App\Repository\Order\OrderRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\HasLifecycleCallbacks]

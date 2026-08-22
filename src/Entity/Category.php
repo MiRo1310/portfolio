@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use App\Shop\Category\Repository\CategoryRepository;
+use App\Repository\Category\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;

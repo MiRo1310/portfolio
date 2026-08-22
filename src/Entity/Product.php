@@ -4,7 +4,7 @@ namespace App\Entity;
 
 use App\Entity\ValueObject\Money;
 use App\Exception\InvalidMinMaxPurchaseException;
-use App\Shop\Product\Repository\ProductRepository;
+use App\Repository\Product\ProductRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;

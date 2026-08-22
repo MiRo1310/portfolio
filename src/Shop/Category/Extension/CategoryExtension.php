@@ -2,7 +2,7 @@
 
 namespace App\Shop\Category\Extension;
 
-use App\Shop\Category\Repository\CategoryRepository;
+use App\Repository\Category\CategoryRepository;
 use Twig\Attribute\AsTwigFunction;
 
 class CategoryExtension

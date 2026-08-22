@@ -3,11 +3,11 @@
 namespace App\Shop\Product\Controller;
 
 use App\Entity\Product;
-use App\Shop\Category\Repository\CategoryRepository;
+use App\Repository\Category\CategoryRepository;
+use App\Repository\Product\ProductBySlugSpecification;
+use App\Repository\Product\ProductRepository;
 use App\Shop\Category\Service\BreadcrumbService;
 use App\Shop\Product\Enum\ProductSort;
-use App\Shop\Product\Repository\ProductBySlugSpecification;
-use App\Shop\Product\Repository\ProductRepository;
 use App\Shop\ValueObject\PaginatedResult;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Shop\Product\Repository;
+namespace App\Repository\Product;
 
 
 use App\Interface\Specification;
