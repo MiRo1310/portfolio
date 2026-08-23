@@ -13,6 +13,7 @@ use App\Repository\Order\OrderByUserSpecification;
 use App\Repository\Order\OrderRepository;
 use App\Repository\Product\ProductByIdSpecification;
 use App\Repository\Product\ProductRepository;
+use App\Shop\Order\Service\OrderService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Cookie;
@@ -29,7 +30,8 @@ class OrderController extends AbstractController
     public function __construct(
         private readonly ProductRepository      $productRepository,
         private readonly OrderRepository        $orderRepository,
-        private readonly EntityManagerInterface $entityManager
+        private readonly EntityManagerInterface $entityManager,
+        private readonly OrderService           $orderService
     )
     {
     }
@@ -44,6 +46,7 @@ class OrderController extends AbstractController
         if (!$product) {
             return new JsonResponse(['error' => 'Product not found'], JsonResponse::HTTP_NOT_FOUND);
         }
+
         $user = $this->getUser();
         $token = $request->cookies->get(self::TOKEN_NAME);
         if (!$token) {
@@ -69,7 +72,8 @@ class OrderController extends AbstractController
 
             $this->entityManager->persist($order);
         }
-        $order->addOrderItem(new OrderItem($product, (int)$quantity));
+        $this->orderService->addItem($order, new OrderItem($product, (int)$quantity));
+
         $this->entityManager->flush();
 
         $response = new JsonResponse(['message' => 'Product added to cart'], JsonResponse::HTTP_OK);

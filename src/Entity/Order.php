@@ -101,6 +101,7 @@ class Order
     public function addOrderItem(OrderItem $orderItem): void
     {
         $this->orderItems->add($orderItem);
+        $orderItem->setOrder($this);
     }
 
     public function getItem(int $productId): ?OrderItem
@@ -152,9 +153,9 @@ class Order
         return $this->orderItems->count() === 0;
     }
 
-    public function removeItem(OrderItem $cartItem): void
+    public function removeItem(OrderItem $orderItem): void
     {
-        $this->orderItems->removeElement($cartItem);
+        $this->orderItems->removeElement($orderItem);
     }
 
     public function clear(): void
@@ -162,8 +163,8 @@ class Order
         $this->orderItems->clear();
     }
 
-    public function hasItem(OrderItem $cartItem): bool
+    public function hasItem(OrderItem $orderItem): bool
     {
-        return $this->orderItems->contains($cartItem);
+        return $this->getItem($orderItem->getProduct()->getId()) !== null;
     }
 }
