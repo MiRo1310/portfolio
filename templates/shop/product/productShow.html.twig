@@ -17,9 +17,13 @@
                         <input type="number" value="1">
                     </label>
                     {% set props = {'productId': product.id} %}
-                    <div data-vue-component="AddedToCart"
-                         data-vue-props="{{ props|json_encode }}">
-                        <button class="btn btn--blue">Zum Warenkorb</button>
+                    {#                    <div data-vue-component="AddedToCart" #}
+                    {#                         data-vue-props="{{ props|json_encode }}"> #}
+                    {#                        <button class="btn btn--blue">Zum Warenkorb</button> #}
+                    {#                    </div> #}
+                    <div {{ vue_component(
+                        'AddedToCart', props) }}>
+                        <button class="btn btn--blue">In den Warenkorb</button>
                     </div>
                 {% else %}
 
