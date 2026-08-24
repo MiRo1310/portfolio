@@ -4,8 +4,11 @@
 @use "./link";
 @use "./select";
 @use "./components";
+@use "./card";
+@use "./permanent";
 
-@use "./form/index";
+@use "./cart/index" as cart;
+@use "./form/index" as form;
 
 
 @reference "./tailwind.css";

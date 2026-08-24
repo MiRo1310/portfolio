@@ -1,0 +1,7 @@
+{% set count = count|default(0) %}
+
+<div data-badge
+     class="absolute h-3 min-w-3 rounded-full text-[0.6rem] font-bold bg-green-300 flex justify-center items-center text-black top-0 -right-4 px-0.5 {{ count > 0 ? '' : 'hidden' }}">
+    {{ count }}
+</div>
+

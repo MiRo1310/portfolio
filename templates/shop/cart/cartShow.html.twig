@@ -1,0 +1,24 @@
+{% extends 'shop/layout/index.html.twig' %}
+
+{% block body %}
+
+    <div class="m-auto max-w-150">
+        <p class="text-xl mb-4">Warenkorb</p>
+        {% if order and order.orderItems.count %}
+            <ul class="flex flex-col bg-gray-200 rounded-md p-4">
+                {% for item in order.orderItems %}
+                    {% include 'shop/cart/_cartItem.html.twig' %}
+                {% endfor %}
+                <li>
+                    <div class="flex justify-between">
+                        <p>Total Netto</p>
+                        <p>{{ order.subtotal }}</p>
+                    </div>
+                </li>
+            </ul>
+        {% else %}
+            Dein Warenkorb ist leer
+        {% endif %}
+    </div>
+{% endblock %}
+

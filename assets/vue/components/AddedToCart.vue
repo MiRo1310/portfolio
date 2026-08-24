@@ -4,6 +4,7 @@ import Modal from "../shared/modal/Modal.vue";
 import ModalHeader from "../shared/modal/ModalHeader.vue";
 import ModalBody from "../shared/modal/ModalBody.vue";
 import ModalFooter from "../shared/modal/ModalFooter.vue";
+import {updateHeaderCount} from "../../ts/header";
 
 const props = defineProps<{ originHtml: string, productId: string }>();
 
@@ -14,8 +15,16 @@ const buttonClick = async () => {
         method: 'POST',
         body: new URLSearchParams({id: props.productId, quantity: "1"}),
     })
+    const json = await result.json()
+    if (json?.items) {
+        updateHeaderCount(json.items)
+    }
     modalState.setStatus(result.ok)
     modalState.toggle()
+}
+
+const toCart = () => {
+    window.location.href = '/shop/cart';
 }
 </script>
 
@@ -28,8 +37,8 @@ const buttonClick = async () => {
             <p v-else>Produkt konnte nicht hinzugefügt werden</p>
         </ModalBody>
         <ModalFooter>
-            <button class="btn btn--neutral">Weiter einkaufen</button>
-            <button class="btn btn--blue">Zum Warenkorb</button>
+            <button class="btn btn--neutral" @click="modalState.close()">Weiter einkaufen</button>
+            <button class="btn btn--blue" @click="toCart">Zum Warenkorb</button>
         </ModalFooter>
     </Modal>
 </template>

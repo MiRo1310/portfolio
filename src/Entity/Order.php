@@ -32,7 +32,9 @@ class Order
     #[ORM\Column(type: 'enum', enumType: OrderStatus::class)]
     private OrderStatus $status = OrderStatus::CART;
 
-    #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'order', cascade: ['persist'])]
+    // cascade: neu zur Collection hinzugefügte OrderItems werden beim persist()/flush() der Order automatisch mit gespeichert
+    // orphanRemoval: aus der Collection entfernte OrderItems werden automatisch aus der DB gelöscht, nicht nur die Verknüpfung aufgehoben
+    #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'order', cascade: ['persist'], orphanRemoval: true)]
     private Collection $orderItems;
 
     public function __construct()

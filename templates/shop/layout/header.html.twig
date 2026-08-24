@@ -12,7 +12,12 @@
             <input type="text" placeholder="Search...">
         </label>
     </div>
-    <div>
-        <a href="{{ path('app_login') }}"><i data-lucide="userRound"></i></a>
+    <div class="flex gap-4">
+        <a href="{{ path('app_login') }}"><i>{{ lucide_icon('userRound') }}</i></a>
+        <div class="relative" data-cart-count>
+            <a href="{{ path('shop_cart_show') }}"><i>{{ lucide_icon('shoppingCart') }}</i></a>
+
+            {% include 'shop/components/_badge.html.twig' with {'count': cart_count()} %}
+        </div>
     </div>
 </header>

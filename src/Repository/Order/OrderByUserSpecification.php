@@ -25,6 +25,6 @@ readonly class OrderByUserSpecification implements Specification
             ->andWhere("{$this->getAlias()}.user = :user")
             ->andWhere("{$this->getAlias()}.status = :status")
             ->setParameter('status', OrderStatus::CART)
-            ->setParameter('userId', $this->user);
+            ->setParameter('user', $this->user);
     }
 }

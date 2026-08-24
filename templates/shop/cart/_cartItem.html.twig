@@ -1,0 +1,27 @@
+<li class="cart-item border-b border-gray-400">
+
+
+    <div class="flex justify-between">
+        <div>
+            <a href="{{ path('shop_distributor', {'path': item.product.slug}) }}">
+                {{ item.product.name }}
+            </a>
+            <p>{{ item.quantity }}</p>
+        </div>
+        <div class="text-right">
+
+            <div class="icon-delete flex justify-end mt-1 text-red-800">
+                <form action="{{ path('shop_remove_form_cart') }}" method="post">
+                    <input type="hidden" name="id" value="{{ item.product.id }}">
+                    <button type="submit">{{ lucide_icon('Trash') }}</button>
+                </form>
+            </div>
+
+            <p>{{ item.lineTotal }}</p>
+            {% if item.quantity > 1 %}
+                <p class="text-xs text-gray-400">Preis je {{ item.unitPrice }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+</li>
