@@ -5,14 +5,16 @@ import {ModalState} from "../../composables/modalState";
 import Backdrop from "./Backdrop.vue";
 
 defineProps<{ modalState: ModalState, originHtml: string }>();
-
 const emits = defineEmits(["click"])
 
 const modalRef = ref<HTMLElement | null>(null);
+const rootEl = ref<HTMLElement | null>(null);
+
+defineExpose({rootEl})
 </script>
 
 <template>
-    <div v-html="originHtml" @click="emits('click')"/>
+    <div ref="rootEl" v-html="originHtml" @click="emits('click')"/>
     <Backdrop :modalRef :modalState/>
     <Teleport to="body">
         <div v-if="modalState.isOpen"

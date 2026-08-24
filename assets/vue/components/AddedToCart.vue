@@ -5,15 +5,17 @@ import ModalHeader from "../shared/modal/ModalHeader.vue";
 import ModalBody from "../shared/modal/ModalBody.vue";
 import ModalFooter from "../shared/modal/ModalFooter.vue";
 import {updateHeaderCount} from "../../ts/header";
+import {ref} from "vue";
 
 const props = defineProps<{ originHtml: string, productId: string }>();
 
 const modalState = new ModalState();
+const modalRef = ref<InstanceType<typeof Modal> | null>(null)
 
 const buttonClick = async () => {
     const result = await fetch('/shop/cart/add_to_cart', {
         method: 'POST',
-        body: new URLSearchParams({id: props.productId, quantity: "1"}),
+        body: new URLSearchParams({id: props.productId, quantity: getQuantity()}),
     })
     const json = await result.json()
     if (json?.items) {
@@ -23,6 +25,19 @@ const buttonClick = async () => {
     modalState.toggle()
 }
 
+const getQuantity = (): string => {
+
+    const rootEl = modalRef.value?.rootEl;
+    if (!rootEl) return "1";
+
+    const input = rootEl.closest('[data-add-to-cart]')?.querySelector<HTMLInputElement>('[data-quantity-controls]')
+    if (!input) {
+        console.error("No input found")
+        return "1"
+    }
+    return input.value ? input.value : "1"
+}
+
 const toCart = () => {
     window.location.href = '/shop/cart';
 }
@@ -30,7 +45,7 @@ const toCart = () => {
 
 <template>
 
-    <Modal :modalState :origin-html @click="buttonClick">
+    <Modal :modalState :origin-html @click="buttonClick" ref="modalRef">
         <ModalHeader title="Artikel hinzugefügt" @goBack="" :modalState/>
         <ModalBody>
             <p v-if="modalState.status">Produkt wurde erfolgreich hinzugefügt</p>

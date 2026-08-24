@@ -12,21 +12,7 @@
             <span>{{ product.price }}</span>
 
             <div class="mt-4">
-                {% if product.stock > 0 %}
-                    {#                    //TODO Qunaitty #}
-                    <label>
-                        <input type="number" value="1">
-                    </label>
-                    {% set props = {'productId': product.id} %}
-                    <div {{ vue_component(
-                        'AddedToCart', props) }}>
-                        <button class="btn btn--blue">In den Warenkorb</button>
-                    </div>
-                {% else %}
-
-                    <button class="btn btn--blue">Benachrichtigen lassen</button>
-
-                {% endif %}
+                {% include 'shop/components/_addToCart.html.twig' %}
             </div>
         </div>
     </div>

@@ -1,0 +1,17 @@
+{% if product.stock > 0 %}
+    {#                    //TODO Qunaitty #}
+    <div class="flex gap-4" data-add-to-cart>
+        <label>
+            <input class="w-10 border" type="number" value="1" data-quantity-controls>
+        </label>
+        {% set props = {'productId': product.id} %}
+        <div {{ vue_component(
+            'AddedToCart', props) }}>
+            <button class="btn btn--blue">In den Warenkorb</button>
+        </div>
+    </div>
+{% else %}
+
+    <button class="btn btn--blue">Benachrichtigen lassen</button>
+
+{% endif %}
